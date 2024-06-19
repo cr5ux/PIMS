@@ -1,0 +1,38 @@
+﻿@inject UserManager<IdentityUser> userManager;
+@using Microsoft.AspNetCore.Identity;
+@model IEnumerable<MedicalProfessionals>
+
+<h1>Medical Professionals</h1>
+
+<form class="d-flex" asp-controller="Medical" asp-action="Search">
+    <input class="form-control me-2" type="search" placeholder="Search by full name" name="fullname" aria-label="Search">
+    <button class="btn btn-success" type="submit">Search</button>
+</form>
+<br />
+<br />
+
+
+<a class="nav-link text-light btn btn-success" asp-controller="Medical" asp-action="SignUp">Add Medical Professional</a>
+
+<table class="table table-sm  table-hover table-striped mt-2">
+    <tr class="bg-success bg-gradient bg-opacity-75">
+
+        <th>Name</th>
+        <th>Email</th>
+        <th colspan=4>Action</th>
+    </tr>
+    @foreach (var user in @Model)
+    {
+        <tr>
+            <td>@user.FullName</td>
+            <td>@user.Email</td>
+            <td>
+                <a class="btn btn-sm btn-success" asp-controller="Medical"
+                   asp-action="Edit" asp-route-id=@user.Id>
+                    Edit Info
+                </a>
+            </td>
+
+        </tr>
+    }
+</table>

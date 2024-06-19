@@ -1,0 +1,100 @@
+﻿@using PIMS.DTO;
+@using PIMS.Repository;
+@model PateintDashboard
+@{
+	Layout = "Patient";
+}
+
+
+<div class="row container-fluid text-light gap-3 p-lg-5 pt-lg-0 pb-0">
+    <div class="row gap-2 container w-100 text-white bg-bluishGrey  bg-gradient bg-opacity-75 rounded p-4" style="background-image:url(download.jpg);">
+        <h1 >Welcome</h1>
+        <p >Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus nec gravida lacus, vitae porttitor enim. eros, sit amet lobortis velit. Suspendisse potenti. </p>
+    </div>
+
+    <div id="BarCal" class="row gap-3">
+
+        <div id="Calander" class="col-4 container justify-content-center align-content-center rounded text-bluishGrey bg-gradient ">
+            <h3>@DateTime.Now.ToString("dddd, dd MMMM yyyy")</h3>
+        </div>
+
+        <div class="col-7 container rounded">
+         
+            @if (Model.patientSchedules.Any())
+            {
+                   //?? why is not working
+                <table class="table table-sm gap-4 table-hover table-striped mt-2">
+                    <tr class="bg-bluishGrey bg-gradient bg-opacity-75 text-white">
+                        <th>Visit Description</th>
+                        <th>Visit Doctor</th>
+                        <th>Visit Date</th>
+                    </tr>
+                    @foreach (var p in @Model.patientSchedules)
+                    {
+                        <tr>
+                            <td>@p.VisitDescription</td>
+
+                            @{
+                                MedicalProfessionalRepository mRepository = new MedicalProfessionalRepository();
+
+                                var naame = mRepository.NameFromId(@p.MedicalProfessionalsID);
+                                @foreach (var n in naame)
+                                {
+                                    <td>@n.FullName</td>
+                                }
+                            }
+
+                            <td>@p.Date</td>
+                        </tr>
+                    }
+                </table>
+            }
+            else
+            {
+                <h3>No Schedules </h3>
+            }
+        </div>
+    </div>
+
+
+    <div class="container">
+        @if (Model.messages.Any())
+        {
+            <table class="table table-sm gap-4 table-hover table-striped mt-2">
+                <tr class="bg-bluishGrey bg-gradient bg-opacity-75 text-white">
+                    <th>Message</th>
+                    <th>Date</th>
+                </tr>
+                @foreach (var p in @Model.messages)
+                {
+                    <tr>
+                        <td>@p.MessageDescription</td>
+                        <td>@p.Datetime</td>
+
+                    </tr>
+                }
+            </table>
+
+
+        }
+        <div class="d-inline-flex gap-4">
+            <a class="btn bg-bluishGrey text-light" asp-controller="Message"
+               asp-action="PatientViewMessage" asp-route-id=@TempData["PatientID"].ToString()>
+                View Messages
+            </a>
+            @{
+                TempData.Keep("PatientID");
+            }
+            <a class="btn bg-bluishGrey text-light" asp-controller="Message"
+               asp-action="PatientViewAllMessages" asp-route-id=@TempData["PatientID"].ToString()>
+                View All Messages
+            </a>
+            @{
+                TempData.Keep("PatientID");
+            }
+        </div>
+    </div>
+
+</div>
+
+            

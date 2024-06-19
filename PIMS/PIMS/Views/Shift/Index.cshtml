@@ -1,0 +1,25 @@
+﻿@using PIMS.Models;
+ @model IEnumerable<Shift>;
+
+     <h1>Shift</h1>
+<a class= "btn btn-success" asp-action="Add" asp-controller="Shift">Add Shift</a>
+
+<table class="table table-sm  table-hover table-striped mt-2">
+    <tr class="bg-success bg-gradient bg-opacity-75">
+        <th>Name</th>
+        <th>Description</th>
+    </tr>
+    @foreach (var shift in @Model)
+    {
+        <tr>
+
+            <td>@shift.ShiftName</td>
+            <td>@shift.ShiftDescription</td>
+
+           
+
+        </tr>
+    }
+</table>
+
+@* // add shift detail *@

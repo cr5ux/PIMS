@@ -1,0 +1,36 @@
+﻿
+@using Patient_IMS.Data;
+@using PIMS.DTO;
+@model IEnumerable<PatientVisitation>
+<h1>Edit Visitation Information</h1>
+<hr />
+
+<table class="table table-sm gap-4 table-responsive table-hover table-striped mt-2">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Doctor</th>
+        <th>Scheduled</th>
+        <th colspan=2>Action</th>
+    </tr>
+    @foreach (var user in @Model)
+    {
+        <tr>
+            <td>@user.PatientID</td>
+            <td>@user.PatientName</td>
+            <td>@user.Email</td>
+            <td>@user.Doctor</td>
+            <td>@user.isScheduled</td>
+            <td>
+                <a class="btn btn-sm btn-success" asp-controller="Visitation"
+                   asp-action="Edit" asp-route-id=@user.VisitationID>
+                    Edit Visitation
+                </a>
+            </td>
+            
+
+
+        </tr>
+    }
+</table>

@@ -1,0 +1,90 @@
+﻿
+@using Microsoft.AspNetCore.Identity
+@using Patient_IMS.Data;
+@using PIMS.Repository;
+@using PIMS.DTO;
+@model DoctorShiftDetails
+@inject UserManager<IdentityUser> userManager
+
+@{
+        var med = await userManager.GetUsersInRoleAsync("Doctor");
+}
+<h1>Visitation</h1>
+<hr />
+<form asp-action="searchVis" asp-controller="Visitation">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <div class="form-group">
+            <input type="text" class="form-control" name="PatientID" id="patientID" value="@ViewBag.Id" readonly  hidden/>
+        </div>
+        <label for="VisitDoctor"> Visit Doctor</label>
+        <select class="form-select" id="VisitDoctor" name="id">
+            <option>----Select----</option>
+
+            @{
+                MedicalProfessionalRepository Repository = new MedicalProfessionalRepository();
+
+                @foreach (var r in med)
+                {
+                    var namme = Repository.NameFromId(@r.Id);
+
+                    @foreach (var n in namme)
+                    {
+                        <option value=@r.Id>@n.FullName</option>
+                    }
+                }
+
+            }
+
+        </select>
+        </div>
+        <div class="form-group">
+                <button class="btn btn-success" type="submit">Search</button>
+        </div>
+</form>
+<br />
+@if (Model != null)
+{
+    <ul class="list-group">
+        <li class="list-group-item list-group-item-success">@Model.MD.FullName </li>
+        <li class="list-group-item list-group-item-success">@Model.MD.Speciality </li>
+        <li class="list-group-item list-group-item-success">@Model.MD.YearsOfExperience + years of experinence</li>
+        <li class="list-group-item list-group-item-success">
+            <ul class="list-group">
+                <li class="list-group-item"> available on </li>
+                @for (int i = 0; i < Model.DateOfTheWeek.Count; i++)
+                {
+                    <li class="list-group-item list-group-item-success">@Model.DateOfTheWeek[i] from @Model.StartingTime[i] to @Model.EndingTime[i]</li>
+                }
+            </ul>
+
+        </li>
+
+    </ul>
+
+}
+
+<br />
+<form asp-action="Add" asp-controller="Visitation" method="Post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label  for="PatientID">Patient ID</label>
+        <input type="text" class="form-control" name="PatientID" id="patientID" value="@ViewBag.Id" readonly />
+    </div>
+    <div class="form-group">
+        <label for="VisitDescription">Visit Description</label>
+        <textarea class="form-control" type="text" name="VisitDescription"></textarea>
+    </div>
+
+    @if (Model != null)
+    {
+        <div class="form-group">
+            <label for="VisitDescription"></label>
+            <input class="form-control" type="text" name="MedicalProfessionalsID" value="@Model.MD.Id" hidden />
+        </div>
+    }
+    <div class="form-group">
+        <input type="submit" value="Submit" class="btn btn-success" />
+    </div>
+   
+</form>

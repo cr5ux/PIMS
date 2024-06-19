@@ -1,0 +1,41 @@
+﻿
+@using PIMS.DTO
+@using PIMS.Repository
+@model IEnumerable<PatientSchedule>
+	
+@{
+    Layout = "Patient";
+}
+
+<h1 class="font-MonotypeCorsiva">Schedule</h1>
+<hr />
+<table class="table table-sm gap-4 table-responsive table-hover table-striped mt-2">
+	<tr class="bg-lightPurple bg-gradient bg-opacity-75">
+			<th>Visit Descriptions</th>
+			<th>visit Doctor</th>
+			<th>Visit Date</th>
+			<th>Action</th>
+		</tr>
+		@foreach(var p in @Model)
+		{
+			<tr>
+				<td>@p.VisitDescription</td>
+		
+				@{
+					MedicalProfessionalRepository mRepository = new MedicalProfessionalRepository();
+
+					var naame = mRepository.NameFromId(@p.MedicalProfessionalsID);
+					@foreach (var n in naame)
+					{
+					<td>@n.FullName</td>
+					}
+				}
+			
+				<td>@p.Date</td>
+			<td><a class="btn bg-lightPurple" asp-action="EditSchedule" asp-controller="Visitation" asp-route-VisitationID="@p.VisitationID">Edit Visitation</a></td>
+			</tr>
+		}
+</table>
+
+@* //include also vaccination schedules *@
+

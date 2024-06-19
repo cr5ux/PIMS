@@ -1,0 +1,21 @@
+﻿
+<h1>Vaccine</h1>
+<hr />
+<form asp-action="Register" asp-controller="Vaccine" method="Post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label for="VaccineName">Vaccine Name</label>
+        <input class="form-control" type="text" id="VaccineName" name="VaccineName" />
+    </div>
+    <div class="form-group">
+        <label for="VaccineDescription">Vaccine Description</label>
+        <textarea class="form-control" type="text" id="VaccineDes" name="VaccineDescription" ></textarea>
+    </div>
+    <div>
+        <label for="Count">Vaccine Count</label>
+        <input class="form-control" type="number" min="1" id="Count" name="Count" />
+    </div>
+    <div class="form-group">
+        <input class="m-5 btn-outline-primary" type="submit" value="Register" />
+    </div>
+</form>

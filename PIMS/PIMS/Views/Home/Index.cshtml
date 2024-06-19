@@ -1,0 +1,114 @@
+﻿@using PIMS.DTO;
+@model MedicalDashboard;
+@{
+    ViewData["Title"] = "Home Page";
+
+
+}
+@* <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.min.js" integrity="sha512-L0Shl7nXXzIlBSUUPpxrokqq4ojqgZFQczTYlGjzONGTDAcLremjwaWv5A+EDLnxhQzY5xUZPWLOLqYRkY0Cbw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> *@
+
+<div class="row container-fluid text-light gap-3 p-lg-5 pt-lg-0 pb-0" >
+    <div class="row gap-2 container w-100">
+
+        <div class="col container rounded p-4 bg-success bg-gradient bg-opacity-75 ">
+            <h4>Patients</h4>
+            <h6>@Model.count[0]</h6>
+            </div>
+        <div class="col container rounded p-4 bg-success bg-gradient bg-opacity-75 ">
+                
+            <h4>Doctors</h4>
+            <h6>@Model.count[1]</h6>
+        </div>
+        <div class="col container rounded p-4 bg-success bg-gradient bg-opacity-75 ">
+             
+            <h4>Tests</h4>
+            <h6>@Model.count[2]</h6>
+        </div>
+        <div class="col container rounded p-4 bg-success bg-gradient bg-opacity-75 ">
+            <h4> Vaccines</h4>
+            <h6>@Model.count[3]</h6>
+        </div>
+
+    </div>
+
+    <div id="BarCal" class="row gap-3">
+
+        <div id="Calander" class="col-4 container justify-content-center align-content-center rounded text-success bg-gradient ">
+            <h3 >@DateTime.Now.ToString("dddd, dd MMMM yyyy")</h3>
+        </div>
+
+        <div class="col-7">
+
+            <canvas id="myChart"  style="width:100%"></canvas>
+            <script type="text/javascript">
+
+                const xValue = ["Monday", "Tuesday", "Wednesday", "Thursaday", "Friday", "Saturday", "Sunday"];
+                const yValue = [16, 72, 23, 34, 95, 60, 87]; /* @Model.WeeklyDiagPatients; */
+
+                new Chart("myChart", {
+                    type: "bar",
+                    data: {
+                        labels: xValue,
+                        datasets: [{
+                            backgroundColor: "#2e9264",
+                            data: yValue
+                        }]
+                    },
+                    options: {
+                        legend: { display: true },
+                        title: {
+                            display: true,
+                            text: "Patient Number in this week"
+                        }
+                    }
+                }); </script>
+
+        </div>
+
+     
+    </div>
+
+    <div >
+
+        <canvas id="LineGraph" style="width:100%"></canvas>
+       
+        <script type="text/javascript">
+
+
+
+            const xValues = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "october", "November", "December"];
+            const yValues = [100, 50, 345, 678, 987, 23, 567, 32, 54, 786, 87, 12];
+            // Model.MonthlyDiagPatients.ToArray();
+            new Chart("LineGraph", {
+                type: "line",
+                data: {
+                    labels: xValues,
+                    datasets: [{
+                        fill: true,
+                        lineTension: 0,
+                        backgroundColor: "#2e9264",
+                        borderColor: "#2e9264",
+                        data: yValues
+                    }]
+                },
+                options: {
+                    legend: { display: false },
+                    scales: {
+                        yAxes: [{ ticks: { min: 0, max: 1200 } }],
+                    },
+                    title: {
+                        display: true,
+                        text: "Patient Number in the this year"
+                         }
+
+                }
+            });
+        </script>
+    </div>
+
+
+
+</div>
+
+
+

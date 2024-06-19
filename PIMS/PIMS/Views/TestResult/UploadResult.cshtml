@@ -1,0 +1,20 @@
+﻿
+<h1>Upload Result</h1>
+<hr />
+
+
+<form asp-action="UploadResult" asp-controller="TestResult" enctype="multipart/form-data">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label for="TestResultID">TestResult ID</label>
+        <input class="form-control" type="text" id="TestResultID" value=@ViewBag.TRID name="TestResultID" readonly />
+    </div>
+    <div class="form-group">
+        <label>Upload Result</label>
+        <input class="form-control" name="Result" type="file" accept="image/*" />
+    </div>
+    <div class="form-group">
+        <input type="submit"  class= "btn btn-success" value="Add"/>
+    </div>
+
+</form>

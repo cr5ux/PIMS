@@ -1,0 +1,48 @@
+﻿@using Patient_IMS.Models;
+@model IEnumerable<Vaccine>;
+
+
+<h1>Vaccine</h1>
+<hr />
+<form class="d-flex" asp-controller="Vaccine" asp-action="Search">
+    <input class="form-control me-2" type="search" placeholder="Search by name" name="name" aria-label="Search">
+    <br />
+    <button class="btn btn-success" type="submit">Search</button>
+</form>
+<br />
+
+<a class="btn btn-success btn-sm" asp-controller="Vaccine"
+   asp-action="Add"> Add Vaccine</a>
+   <br />
+
+<table class="table table-sm  table-hover table-striped mt-2">
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Is active</th>
+    </tr>
+    @foreach (var vaccine in @Model)
+    {
+        <tr>
+            <td>@vaccine.VaccineName</td>
+            <td>@vaccine.VaccineDescription</td>
+            <td>@vaccine.IsActive</td>
+            <td>
+                <a class="btn btn-success" asp-controller="Vaccine"
+                   asp-action="Deactive" asp-route-id="@vaccine.VaccineID">
+                    Deactive Vaccine
+                </a>
+            </td>
+            <td>
+                <form method="post" asp-controller="Vaccine" asp-action="active">
+                    <input type="text" name="id" value="@vaccine.VaccineID" hidden />
+                    <input type="number" min="1" name="Count"/>
+                    <input class="btn  btn-success"  value="activate vaccine" type="submit" />
+                        
+                </form>
+               
+            </td>
+            
+        </tr>
+    }
+</table>

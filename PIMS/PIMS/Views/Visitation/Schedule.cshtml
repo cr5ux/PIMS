@@ -1,0 +1,92 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Patient_IMS.Data;
+@using PIMS.Repository;
+@using PIMS.DTO;
+@inject UserManager<IdentityUser> userManager
+@model DoctorShiftDetails
+@{
+    Layout = "Patient";
+    var med = await userManager.GetUsersInRoleAsync("Doctor");
+
+ }  
+<h1 class="font-MonotypeCorsiva">schedule an appointment</h1>
+<hr />
+<form asp-action="search" asp-controller="Visitation">
+  
+    <div class="form-group">
+        <label for="VisitDoctor"> Visit Doctor</label>
+        <select class="form-select" id="VisitDoctor" name="id">
+            <option>----Select----</option>
+
+            @{
+                MedicalProfessionalRepository Repository = new MedicalProfessionalRepository();
+
+                @foreach (var r in med)
+                {
+                    var namme = Repository.NameFromId(@r.Id);
+
+                    @foreach (var n in namme)
+                    {
+                        <option value=@r.Id>@n.FullName</option>
+                    }
+                }
+
+            }
+
+        </select>
+        <br />
+        <button class="btn bg-bluishGrey text-light" type="submit">Search</button>
+    </div>
+</form>
+<br />
+
+@if (Model != null)
+{
+    <ul class="list-group">
+        <li class="list-group-item list-group-item-danger">@Model.MD.FullName </li>
+        <li class="list-group-item list-group-item-danger">@Model.MD.Speciality </li>
+        <li class="list-group-item list-group-item-danger">@Model.MD.YearsOfExperience + years of experience</li>
+        <li class="list-group-item list-group-item-danger">
+            <ul class="list-group">
+                <li class="list-group-item"> available on </li>
+                @for (int i = 0; i < Model.DateOfTheWeek.Count; i++)
+                {
+                    <li class="list-group-item list-group-item-danger">@Model.DateOfTheWeek[i] from @Model.StartingTime[i] to @Model.EndingTime[i]</li>
+                }
+            </ul>
+      
+        </li>
+
+    </ul>
+    
+}
+
+<br />
+<br />
+<br />
+
+<form asp-action="Schedule" asp-controller="Visitation" method="Post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label for="VisitDescription">Visit Description</label>
+        <textarea class="form-control" type="text" name="VisitDescription"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="Date">Date</label>
+        <input class="form-control" type="datetime-local" name="Date" id="datePicker" pattern=""/>
+    </div>
+   @if(Model!=null)
+    {
+    <div class="form-group">
+        <label for="VisitDescription"></label>
+        <input class="form-control" type="text" name="MedicalProfessionalsID" value="@Model.MD.Id" hidden />
+    </div>
+    }
+    <br />
+     <div class="form-group">
+        <input class="btn bg-bluishGrey text-light" type="submit" value="Submit" />
+     </div>
+
+
+</form>

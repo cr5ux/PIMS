@@ -1,0 +1,58 @@
+﻿@using PIMS.Models
+@model IEnumerable<Patient>
+
+
+@*  // add seacrh if neccessary *@
+
+<a class="btn btn-success" asp-controller="Message"
+   asp-action="MultipleUserMessage" >
+    Send To Multiple users
+</a>
+
+<table class="table table-sm  table-hover table-striped mt-2">
+    <tr class="bg-success bg-gradient bg-opacity-75">
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>DOB</th>
+        <th>Phone Number</th>
+        <th colspan=3>Action</th>
+    </tr>
+    @foreach (var user in @Model)
+    {
+        <tr>
+            <td>@user.PatientID</td>
+            <td>@user.FullName</td>
+            <td>@user.Email</td>
+            <td>@user.DateofBirth</td>
+            <td>@user.PhoneNumber</td>
+          
+            <td>
+                <a class="btn btn-success" asp-controller="Message"
+                   asp-action="Add" asp-route-id=@user.PatientID>
+                    Send Message
+                </a>
+            </td>
+            <td>
+                <a class="btn btn-success" asp-controller="Message"
+                   asp-action="ViewMessages" asp-route-id=@user.PatientID>
+                    View Messages 
+                </a>
+            </td>
+            <td>
+                <a class="btn btn-success" asp-controller="Message"
+                   asp-action="ViewAllMessage" asp-route-id=@user.PatientID>
+                    View All Messages
+                </a>
+ 
+            </td>
+
+        </tr>
+    }
+</table>
+<br />
+
+<form method="post"  asp-controller ="Message" asp-action="AddToAll">
+    <textarea class="form-control" name="Message"></textarea>
+    <input class="btn btn-success" type="submit" value="send"/>
+</form>

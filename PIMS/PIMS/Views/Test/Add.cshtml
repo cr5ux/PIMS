@@ -1,0 +1,34 @@
+﻿
+<h1>Test</h1>
+<hr />
+<form asp-action="Register" asp-controller="Test" method="Post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label for="TestName">Test Name</label>
+        <input class="form-control" type="text" id="TestName" name="TestName" />
+    </div>
+    <div class="form-group">
+        <label for="TestDescription">Test Description</label>
+        <input class="form-control" type="text" id="TestDescription" name="TestDescription" />
+    </div>
+    <div class="form-group">
+        <input class="m-5 btn-outline-primary" type="submit" value="Register" />
+    </div>
+</form>
+<br />
+
+<p>Use the prefix for when registering a new test</p>
+<table border cellpadding="2">
+    <tr>
+        <th>Test</th>
+        <th>Prefix</th>
+    </tr>
+    <tr>
+        <td>Laboratory</td>
+        <td>Labor_</td>
+    </tr>
+    <tr>
+        <td>Radiology</td>
+        <td>Radio_</td>
+    </tr>
+</table>

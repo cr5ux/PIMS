@@ -1,0 +1,172 @@
+﻿
+<h1>Shift Information</h1>
+<hr />
+<form asp-action="Register" asp-controller="Shift" method="Post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label for="ShiftName">Shift Name</label>
+        <input class="form-control" type="text" id="ShiftName" name="ShiftName" />
+    </div>
+    <div class="form-group">
+        <label for="ShiftDescription">Shift Description</label>
+        <textarea class="form-control" type="text" id="ShiftDescription" name="ShiftDescription"></textarea> 
+    </div>
+    <lable>Shift Detail</lable>
+    <div class="form-group row">
+        <div class="form-group">
+            <input type="checkbox" class="form-check-input" name="DayOfWeek" id="MondayCheckBox" value=01  />
+            <lable class="form-check-lable">Monday</lable>
+            <br />
+            <div class="col-sm-3 d-inline-flex gap-4">
+                <div class="form-group">
+                    <lable>Starting Time</lable>
+                    <input class="form-control" type="time" name="StartingTime" id="StartingTimeMonday"/>
+                </div>
+                <div class="form-group">
+                    <lable>Ending Time</lable>
+                    <input class="form-control" type="time" name="EndingTime" id="MondayEndingTime"/>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <input type="checkbox" class="form-check-input" name="DayOfWeek" id="TuesdayCheckBox" value=02 />
+            <label class="form-check-lable">Tuesday</label>
+            <br />
+            <div class="col-sm-3  d-inline-flex gap-4 ">
+                <div class="form-group">
+                    <lable>Starting Time</lable>
+                    <input class="form-control" type="time" name="StartingTime" id="StartingTimeTuesday" />
+                </div>
+                <div class="form-group">
+                    <lable>Ending Time</lable>
+                    <input class="form-control" type="time" name="EndingTime" id="EndingTimeTuesday" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <input type="checkbox" class="form-check-input" name="DayOfWeek" id="WednesdayCheckBox" value=03 />
+            <label class="form-check-lable">Wednesday</label>
+            <br />
+            <div class="col-sm-3 d-inline-flex gap-4">
+                <div class="form-group">
+                    <lable>Starting Time</lable>
+                    <input class="form-control" type="time" name="StartingTime" id="StartingTimeWednesday" />
+                </div>
+                <div class="form-group">
+                    <lable>Ending Time</lable>
+                    <input class="form-control" type="time" name="EndingTime" id="EndingTimeWednesday" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <input type="checkbox" class="form-check-input" name="DayOfWeek" id="ThursdayCheckBox" value=04 />
+            <label class="form-check-lable">Thursday</label>
+            <br />
+            <div class="col-sm-3  d-inline-flex gap-4 ">
+                <div class="form-group">
+                    <lable>Starting Time</lable>
+                    <input class="form-control" type="time" name="StartingTime" id="StartingTimeThursday" />
+                </div>
+                <div class="form-group">
+                    <lable>Ending Time</lable>
+                    <input class="form-control" type="time" name="EndingTime" id="EndingTimeThursday" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <input type="checkbox" class="form-check-input" name="DayOfWeek" id="FridayCheckBox" value=05 />
+            <label class="form-check-lable">Friday</label>
+            <br />
+            <div class="col-sm-3  d-inline-flex gap-4 ">
+                <div class="form-group">
+                    <lable>Starting Time</lable>
+                    <input class="form-control" type="time" name="StartingTime" id="StartingTimeFriday" />
+                </div>
+                <div class="form-group">
+                    <lable>Ending Time</lable>
+                    <input class="form-control" type="time" name="EndingTime" id="EndingTimeFriday" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <input type="checkbox" class="form-check-input" name="DayOfWeek" id="SaturdayCheckBox" value=06 />
+            <label class="form-check-lable">Saturday</label>
+            <br />
+            <div class="col-sm-3  d-inline-flex gap-4">
+                <div class="form-group">
+                    <lable>Starting Time</lable>
+                    <input class="form-control" type="time" name="StartingTime" id="StartingTimeSaturday" />
+                </div>
+                <div class="form-group">
+                    <lable>Ending Time</lable>
+                    <input class="form-control" type="time" name="EndingTime" id="EndingTimeSaturday" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <input type="checkbox" class="form-check-input" name="DayOfWeek" id="SundayCheckBox" value=00 />
+            <label class="form-check-lable">Sunday</label>
+             <br />
+            <div class="col-sm-3  d-inline-flex gap-4">
+                <div class="form-group">
+                    <lable>Starting Time</lable>
+                    <input class="form-control" type="time" name="StartingTime" id="StartingTimeSunday" />
+                </div>
+                <div class="form-group">
+                    <lable>Ending Time</lable>
+                    <input class="form-control" type="time" name="EndingTime" id="EndingTimeSunday" />
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="form-group">
+        <input class="m-5 btn btn-success" type="submit" value="Register" />
+    </div>
+</form>
+<br />
+
+<script>
+
+   document.getElementById('MondayCheckBox').addEventListener( "change", () {
+        alert('djkfksnfks');
+        document.getElementById('StartingTimeMonday').disabled = false;
+        document.getElementById('EndingTimeMonday').disabled = false;
+    }
+    );
+
+
+    document.getElementById('TuesdayCheckBox').addEventListener("change", () {
+        document.getElementById('StartingTimeTuesday').disabled = false;
+        document.getElementById('EndingTimeTuesday').disabled = false;
+    });
+
+
+    document.getElementById('WednesdayCheckBox').addEventListener("change", () {
+        document.getElementById('StartingTimeWednesday').disabled = false;
+        document.getElementById('EndingTimeWednesday').disabled = false;
+    });
+
+    document.getElementById('ThursdayCheckBox').addEventListener("change", () {
+        document.getElementById('StartingTimeThursday').disabled = false;
+        document.getElementById('EndingTimeThursday').disabled = false;
+    });
+
+    document.getElementById('FridayCheckBox').addEventListener("change", () {
+        document.getElementById('StartingTimeFriday').disabled = false;
+        document.getElementById('EndingTimeFriday').disabled = false;
+    });
+
+    document.getElementById('MondayCheckBox').addEventListener("change", () {
+        document.getElementById('StartingTimeSaturday').disabled = false
+        document.getElementById('EndingTimeSaturday').disabled = false;
+    });
+    
+    document.getElementById('MondayCheckBox').addEventListener("change", () {
+        document.getElementById('StartingTimeSunday').disabled = false;
+        document.getElementById('EndingTimeSunday').disabled = false;
+    });
+
+
+</script>

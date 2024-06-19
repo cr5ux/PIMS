@@ -1,0 +1,60 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Patient_IMS.Data;
+@using PIMS.Repository;
+@inject UserManager<IdentityUser> userManager;
+@model Visitation
+
+@{
+    Layout = "Patient";
+    var med = await userManager.GetUsersInRoleAsync("Doctor");
+
+}
+<h1 class="font-MonotypeCorsiva">Edit your appointment</h1>
+<hr />
+<form asp-action="EditSchedule" asp-controller="Visitation" method="Post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label for="VisitDescription">Visit Description</label>
+        <textarea class="form-control" type="text" name="VisitDescription"  value="@Model.VisitDescription"></textarea>
+    </div>
+    <div class="form-group">
+        <label for="Date">Date</label>
+        <input class="form-control" id="Date" type="datetime-local" name="Date" value="@Model.Date" />
+    </div>
+    <div class="form-group">
+        <label for="VisitDoctor"> Visit Doctor</label>
+        <select class="form-select" id="VisitDoctor" name="MedicalProfessionalsID">
+            <option>----Select----</option>
+
+            @{
+                MedicalProfessionalRepository Repository = new MedicalProfessionalRepository();
+
+                @foreach (var r in med)
+                {
+                    var namme = Repository.NameFromId(@r.Id);
+
+                    @foreach (var n in namme)
+                    {
+                        if(r.Id==Model.MedicalProfessionalsID)
+                        {
+                            <option value=@r.Id selected>@n.FullName</option>
+                        }
+                        else 
+                        {
+                            <option value=@r.Id>@n.FullName</option>
+                        }
+
+
+                    }
+                }
+
+            }
+
+        </select>
+    </div>
+    <div class="form-group">
+        <input class="btn bg-bluishGrey text-light" type="submit" value="Submit" />
+    </div>
+
+
+</form>

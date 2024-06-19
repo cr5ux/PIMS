@@ -1,0 +1,60 @@
+﻿@using Patient_IMS.Data
+@using PIMS.Repository
+
+@{
+    var context = new DataContext();
+
+    var testsOrdered = from TR in context.TestResults
+                       join T in context.Test
+                       on TR.TestID equals T.TestID
+                       join V in context.Vitals
+                       on TR.DiagnosisID equals V.DiagnosisID
+                       join Vis in context.Visitations
+                       on V.VisitationID equals Vis.VisitationID
+                       join MP in context.MedicalProfessionals
+                       on Vis.MedicalProfessionalsID equals MP.Id
+                       join P in context.Patients
+                       on Vis.PatientID equals P.PatientID
+                       where TR.Date >= DateOnly.FromDateTime(DateTime.Now.Date.AddDays(-3)) && TR.TestID>1
+                       select new { P.FullName,TR.Date, TR.Time, T.TestName, TR.ResultPath,Mp=MP.FullName }; //fix
+
+    
+}
+
+<h1>Tests of patients ready</h1>
+<hr />
+
+<table class="table table-sm table-bordered mt-2">
+    <tr>
+        <th>Full Name</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>TestName</th>
+        <th>Result added</th>
+        <th>Medical Professional</th>
+        <th colspan=2>Action</th>
+    </tr>
+    @foreach (var user in @testsOrdered)
+    {
+        <tr>
+            <td>@user.FullName</td>
+            <td>@user.Date</td>
+            <td>@user.Time</td>
+            <td>@user.TestName</td>
+            @if (user.ResultPath != null)
+            {
+                <td>Yes</td>
+
+            }
+            else
+            {
+                <td> No</td>
+              
+            }
+            <td>@user.Mp</td>
+
+        </tr>
+
+
+    }
+</table>

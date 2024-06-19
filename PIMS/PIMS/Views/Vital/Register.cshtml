@@ -1,0 +1,45 @@
+﻿
+<h1>Vital Registration</h1>
+<form asp-action="Add" asp-controller="Vital" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label for="DiagnosisID">Diagnosis ID</label>
+        <input class="form-control"type="text" name="DiagnosisID"  value="@ViewBag.DID" readonly/>
+    </div>
+    <div class="form-group">
+        <label for="VisitationID">Visitation ID</label>
+        <input class="form-control" type="text" name="VisitationID" value="@ViewBag.Id" readonly />
+    </div>
+    <div class="form-group">
+        <label for="Height">Height</label>
+        <input class="form-control" type="number" name="Height" min="0" placeholder="123" pattern="[0-9]{3}" />
+    </div>
+     <div class="form-group">
+        <label for="Weight">Weight</label>
+        <input class="form-control" types="number" name="Weight" min="0" placeholder="123" pattern="[0-9]{3}" />
+    </div>
+     <div class="form-group">
+        <label for="BP">Blood Pressure</label>
+        <input class="form-control" types="text" name="BP"  placeholder="123/123" pattern="[0-9]{3}/[0-9]{3}" />
+    </div>
+    <div class="form-group">
+        <label for="RR">Resparitory Rate</label>
+        <input class="form-control" types="text" name="RR" min="0"  placeholder="123" pattern="[0-9]{3}" />
+    </div>
+    <div class="form-group">
+        <label for="Temperature">Temparature</label>
+        <input class="form-control" types="number" name="Temperature" min="0" placeholder="123" pattern="[0-9]{3}" />
+    </div>
+    <div class="form-group">
+        <label for="HeartRate">HeartRate</label>
+        <input class="form-control" types="number" name="HeartRate" min="0" placeholder="123" pattern="[0-9]{3}" />
+    </div>
+    <div class="form-group">
+        <input class="btn btn-success m-3" type="submit" value="Submit" />
+    </div>
+
+    
+
+
+
+</form>

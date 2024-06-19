@@ -1,0 +1,45 @@
+﻿@using Patient_IMS.Models;
+@model IEnumerable<Test>;
+
+
+<h1>Test</h1>
+<hr />
+<form class="d-flex" asp-controller="Test" asp-action="Search">
+    <input class="form-control me-2" type="search" placeholder="Search by name" name="name" aria-label="Search">
+    <br />
+    <button class="btn btn-success" type="submit">Search</button>
+</form>
+<br />
+
+<a class="btn btn-success " asp-controller="Test"
+   asp-action="Add"> Add Test</a>
+<br />
+
+<table class="table table-sm  table-hover table-striped mt-2">
+    <tr class="bg-success bg-gradient bg-opacity-75">
+        <th>Name</th>
+        <th>Description</th>
+        <th>Is Active</th>
+    </tr>
+    @foreach (var test in @Model)
+    {
+        <tr>
+            <td>@test.TestName</td>
+            <td>@test.TestDescription</td>
+            <td>@test.IsActive</td>
+            <td>
+                <a class="btn btn-success" asp-controller="Test"
+                   asp-action="Deactive" asp-route-id="@test.TestID">
+                    Deactive Test
+                </a>
+            </td>
+            <td>
+                <a class="btn  btn-success" asp-controller="Test"
+                   asp-action="active" asp-route-id="@test.TestID">
+                    activate Test
+                </a>
+            </td>
+
+        </tr>
+    }
+</table>

@@ -1,0 +1,25 @@
+﻿@using Patient_IMS.Data
+@model IEnumerable<Test>
+
+<h1>Tests to be done</h1>
+<hr />
+
+<a class="m-5 btn btn-success" href="/TestResult/Reg?DID=@ViewBag.DID">Just Add Medication</a>
+
+<form asp-action="Register" asp-controller="TestResult" method="Post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label for="DiagnosisID">Diagnosis ID</label>
+        <input class="form-control" type="text" id="DiagnosisID" value=@ViewBag.DID name="DiagnosisID" readonly />
+    </div>
+    @foreach(var test in Model)
+    {
+        <div class="form-group">
+            <lable>@test.TestName</lable>
+                <input type="checkbox" name="tests" value=@test.TestID />
+        </div >
+    }
+    <div class="form-group">
+        <input type="submit" class="btn  btn-success" value="Add" />
+    </div>
+</form>

@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PatientIMS</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Patient_IMS.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script src="~/js/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.bundle.min.js"></script>
+</head>
+<body class="bg-light ml-0 p-0" >
+  
+    <header class="text-light bg-success bg-gradient font-monoscope container-fluid">
+        <nav class="navbar navbar-light d-flex flex-row justify-content-between p-2" asp-area="" asp-controller="Home" asp-action="Index">
+            <h5>
+                <button class="btn text-light" type="button" >
+                    <span class="navbar-toggler-icon text-light" onclick="openNav()"></span>
+                </button>@TempData["FullName"]
+            </h5>
+            <h5>@TempData["Role"]</h5>
+
+            @{
+                TempData.Keep("FullName");
+                TempData.Keep("Role");
+            }
+        </nav>
+    </header>
+
+    <div class="container-fluid row m-0 p-0 vh-100">
+        <div class="col-2 p-0 container" id="sidebar">
+            <ul class="nav flex-column p-0 box-shadow bg-success bg-gradient h-100 pb-5 pt-2">
+                    <li class="nav-item">
+                        <a class="nav-link  text-light" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                         <a class="nav-link  text-light" asp-controller="Medical" asp-action="EditProfile">Edit Profile</a>
+                    </li>
+                    @if (String.Equals(TempData["Role"], "Doctor"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="Diagnosis" asp-action="Index">Diagnosis</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="TestResult" asp-action="PatientResults">Test Result</a>
+                        </li>
+                        TempData.Keep("Role");
+                    }
+                    @if (String.Equals(TempData["Role"], "Receptionist"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="Patient" asp-action="Index">Patient</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="Visitation" asp-action="Index">Visitation</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="PatientVaccine" asp-action="Index">Vaccination</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="TestResult" asp-action="TestsOrdered">Tests Ordered</a>
+                        </li>
+
+                        TempData.Keep("Role");
+                    }
+                    @if (String.Equals(TempData["Role"], "Nurse"))
+                    {
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="PatientVaccine" asp-action="Index">Vaccination</a>
+                    </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="Vital" asp-action="Index">Vitals</a>
+                        </li>
+
+                        TempData.Keep("Role");
+                    }
+                    @if (String.Equals(TempData["Role"], "Laboratorist") || String.Equals(TempData["Role"], "Radiologist"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="TestResult" asp-action="Index">Tests To Run</a>
+                        </li>
+                        TempData.Keep("Role");
+                    }
+                    @if (String.Equals(TempData["Role"], "Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="Patient" asp-action="Index">Patient</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="Message" asp-action="Index">Messages</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="Medical" asp-action="Index">Medical Professional</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="Role" asp-action="Index">Medical Profession</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="Shift" asp-action="Index">Shift</a>
+                        </li>
+
+                        TempData.Keep("Role");
+                    }
+
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="Test" asp-action="Index">Test</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="Vaccine" asp-action="Index">Vaccine</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="Medical" asp-action="signIn">Sign Out</a>
+                    </li>
+                </ul>
+        </div>
+        <div class="col p-lg-5 pt-lg-3">
+            <main role="main" class="container table-responsive p-2 mb-0 ">
+                @RenderBody()
+            </main>
+            <footer class="border-top footer text-muted">
+                <div class="container">
+                    &copy; 2024 - Patient_IMS - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js">
+    </script>
+
+
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

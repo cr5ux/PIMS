@@ -1,0 +1,43 @@
+﻿@using Patient_IMS.Data;
+@using PIMS.DTO;
+@using PIMS.Repository;
+@model IEnumerable< PatientVisitation>
+
+<h1>Add Vitals</h1>
+
+<table class="table table-sm table-hover table-striped mt-2">
+    <tr>
+        <th>Visitation ID</th> @* //to be removed *@
+        <th>Name</th>
+        <th>Email</th>
+        <th>Vital added</th>
+        <th colspan=2>Action</th>
+    </tr>
+    @foreach (var user in @Model)
+    {
+        <tr>
+            <td>@user.VisitationID</td>
+            <td>@user.PatientName</td>
+            <td>@user.Email</td>
+            
+            @{
+                VitalRepository vitalRepository = new VitalRepository();
+                <td>@vitalRepository.NumberOfVitalsTaken(user.VisitationID)</td>
+            }
+              
+            <td>
+                <a class="btn btn-sm btn-success" asp-controller="Vital"
+                    asp-action="Register" asp-route-id="@user.VisitationID">
+                    Add Vital
+                </a>
+            </td>
+            <td>
+                <a class="btn btn-sm btn-success" asp-controller="Vital"
+                   asp-action="CheckVitals" asp-route-VisId="@user.VisitationID">
+                    check Vitals
+                </a>
+            </td>
+
+        </tr>
+    }
+</table>

@@ -1,0 +1,66 @@
+﻿@using Patient_IMS.Models;
+@model Patient;
+
+<h1>Patient</h1>
+<hr />
+<form asp-action="Edit" asp-controller="Patient" method="Post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label for="PatientID">PatientID</label>
+        <input class="form-control" type="text" id="PatientID" name="PatientID" value="@Model.PatientID" readonly/>
+    </div>
+    <div class="form-group">
+        <label for="FullName">FullName</label>
+        <input class="form-control" type="text" id="FullName" name="FullName"  value="@Model.FullName" />
+    </div>
+    <div class="form-group">
+        <label for="Gender">Gender</label>
+        <select name="Gender">
+            @if(string.Equals(Model.Gender,"F"))
+            {
+                <option value="F" selected>Female</option>
+                <option value="M">Male</option>
+            }
+            else
+            {
+                <option value="F" >Female</option>
+                 <option value="M" selected>Male</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="DateofBirth">Date Of Birth</label>
+        <input type="date" class="form-control" id="DateofBirth" name="DateofBirth" value=@Model.DateofBirth/>
+    </div>
+    <div class="form-group">
+        <label for="PhoneNumber">Phone</label>
+        <input class="form-control" type="tel" id="PhoneNumber" name="PhoneNumber"  value="@Model.PhoneNumber"/>
+    </div>
+    <div class="form-group">
+        <label for="EmergencyContact">Emergency Contact</label>
+        <input class="form-control" type="tel" id="EmergencyContact" name="EmergencyContact" value="@Model.EmergencyContact" />
+    </div>
+    <div class="form-group">
+        <lable for="Address">Address</lable>
+        <input class="form-control" type="text" id="Address" name="Address"  value="@Model.Address"/>
+    </div>
+    <div class="form-group">
+        <lable for="Email">Email</lable>
+        <input class="form-control" type="email" id="Email" name="Email"  value="@Model.Email"/>
+    </div>
+    <div class="form-group">
+        <lable for="Username">Username</lable>
+        <input class="form-control" type="text" id="Username" name="Username" value="@Model.Username" readonly />
+    </div>
+    <div class="form-group">
+        <lable for="Password">Password</lable>
+        <input class="form-control" type="password" id="Password" name="Password" value="@Model.Password" readonly />
+    </div>
+    <div class="form-group">
+        <lable for="ConfirmPassword">Confrim Password</lable>
+        <input class="form-control" type="password" id="ConfirmPassword" name="ConfirmPassword" value="@Model.Password" readonly/>
+    </div>
+    <div class="form-group">
+        <input class="m-5 btn btn-success" type="submit" value="Edit" />
+    </div>
+</form>

@@ -1,0 +1,48 @@
+﻿
+@using Patient_IMS.Data;
+@model IEnumerable<Vital>
+@{
+
+    int Did = 0;
+}
+
+
+<h1>Patients Vitals</h1>
+
+
+<table class="table table-sm  table-hover table-striped mt-2">
+    <tr class="bg-success bg-gradient bg-opacity-75">
+        <th>Height</th>
+        <th>Weight</th>
+        <th>Temperature</th>
+        <th>Heart Rate</th>
+        <th>Blood Pressure</th>
+        <th>Resparitory Rate</th>
+        <th>Date</th>
+        <th>Time</th>
+    </tr>
+    @foreach (var user in @Model)
+    {
+        Did = user.DiagnosisID;
+        <tr>
+            <td>@user.Height</td>
+            <td>@user.Weight</td>
+            <td>@user.Temperature</td>
+            <td>@user.HeartRate</td>
+            <td>@user.BloodPressure</td>
+            <td>@user.RespiratoryRate</td>
+            <td>@user.Date</td>
+            <td>@user.Time</td>
+ 
+
+        </tr>
+    }
+</table>
+
+<a class="btn btn-sm btn-success" asp-controller="Diagnosis"
+asp-action="Register" asp-route-id="@Did">Add Diagnosis</a>
+
+<a class="btn btn-sm btn-success" asp-controller="Diagnosis"
+   asp-action="Index">
+    Back
+</a>

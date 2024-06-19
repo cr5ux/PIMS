@@ -1,0 +1,55 @@
+﻿@using Patient_IMS.Data
+@using PIMS.Repository
+@using PIMS.DTO
+
+@model IEnumerable<TestandMedicationOrdered>
+<h1>Results of patients</h1>
+
+<table class="table table-sm table-bordered mt-2">
+    <tr>
+        <th>Name</th>
+        <th>Phone Number</th>
+        <th>Visitation Date</th>
+        <th>Ordered by</th>
+        <th>Done By</th>
+        <th>Test Done On</th>
+        <th colspan=2>Action</th>
+    </tr>
+    @foreach (var user in @Model)
+    {
+        <tr>
+            <td>@user.PatientName</td>
+            <td>@user.PhoneNumber</td>
+            <td>@user.VisitationDate</td>
+          
+            @{
+                MedicalProfessionalRepository Repository = new MedicalProfessionalRepository();
+
+                var namme = Repository.NameFromId(@user.OrderedBy);
+                foreach (var n in namme)
+                {
+                    <td>@n.FullName</td>
+                }
+            }
+            @{
+               
+                var name = Repository.NameFromId(@user.DoneBY);
+                foreach (var n in name)
+                {
+                    <td>@n.FullName</td>
+                }
+            }
+            <td>@user.DoneDate</td>
+            <td>
+                <a class="btn btn-sm btn-success" asp-controller="TestResult"
+                   asp-action="CheckResult" asp-route-id="@user.DiagnosisID">
+                    Check Test Result
+                </a>
+            </td>
+
+        </tr>
+
+
+
+    }
+</table>

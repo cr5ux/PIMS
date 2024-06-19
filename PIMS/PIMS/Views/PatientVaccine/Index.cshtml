@@ -1,0 +1,39 @@
+﻿@using Patient_IMS.Data
+@using PIMS.DTO
+@model IEnumerable<PatientVaccination>
+<h1>Patients for Vaccination</h1>
+<hr />
+
+<table class="table table-sm gap-4 table-responsive table-hover table-striped mt-2">
+    <tr class="bg-success bg-gradient bg-opacity-75">
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th colspan=2>Action</th>
+    </tr>
+    @foreach (var user in @Model)
+    {
+        <tr>
+            <td>@user.PatientID</td>
+            <td>@user.PatientName</td>
+            <td>@user.Email</td>
+            <td>@user.VaccineName</td>
+            <td>
+                <a class="btn btn-sm btn-success" asp-controller="PatientVaccine"
+                   asp-action="AddMed" asp-route-id=@user.PatientID>
+                 Add
+                </a>
+            </td>
+            @if (user.MedicalProfessionalsID == null)
+            {
+                <td>not Added </td>
+            }
+            else
+            {
+                <td>Added</td>
+            }
+         
+                
+        </tr>
+    }
+</table>

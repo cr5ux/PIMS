@@ -1,0 +1,14 @@
+﻿@using PIMS.Models
+@model IEnumerable<Message>
+<h1>Messages</h1>
+<hr />
+<div class="container"> 
+	@foreach (var v in @Model)
+	{
+		<div class="card">
+			<div class="card-body col-10">@v.MessageDescription</div>
+			<div class="card-footer col-3 bg-success bg-opacity-75 bg-gradient text-white">@v.Datetime.ToString("dddd, dd MMMM yyyy")</div>
+		</div>
+	}
+</div>
+

@@ -1,0 +1,110 @@
+﻿ @using Patient_IMS.Data;
+ @inject RoleManager<IdentityRole> roleManager
+@{
+    DataContext context = new DataContext();
+    var med = roleManager.Roles;
+    var shift = context.Shift;
+    // med = ViewBag.MedProf;
+}
+@using Microsoft.AspNetCore.Identity
+@using Patient_IMS.Models;
+@using PIMS.DTO;
+
+@model SignUp;
+
+
+<h1>Medical Professional</h1>
+<hr />
+
+<form asp-action="Edit" asp-controller="Medical" method="Post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <input asp-for="Id" class="form-control" type="text" id="Id" value="@Model.Id" name="Id"  Hidden/>
+    </div>
+    <div class="form-group">
+        <label asp-for="FullName">FullName</label>
+        <input asp-for="FullName" class="form-control" type="text" id="FullName" value="@Model.FullName" name="FullName" />
+    </div>
+    <div class="form-group">
+        <label asp-for="DOB">Date Of Birth</label>
+        <input asp-for="DOB" class="form-control" type="date" id="DOB" value="@Model.DOB" name="DOB" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Gender">Gender</label>
+        <select class="form-control"   asp-for="Gender" name="Gender" value="@Model.Gender">
+            @if (string.Equals(Model.Gender, "F"))
+            {
+                <option value="F" selected>Female</option>
+                <option value="M">Male</option>
+            }
+            else
+            {
+                <option value="F">Female</option>
+                <option value="M" selected>Male</option>
+            }
+        </select>
+    </div>
+    <div>
+        <div>
+            <label asp-for="YearsOfExperience">Years of Experience</label>
+            <input asp-for="YearsOfExperience" class="form-control" value="@Model.YearsOfExperience" min=0  type="number" min="0" id="YearsOfExperience" name="YearsOfExperience" />
+        </div>
+        <div>
+            <label asp-for="Speciality">Specialtiy</label>
+            <input asp-for="Speciality" class="form-control" value="@Model.Speciality" type="text" id="Speciality" name="Speciality" />
+
+        </div>
+    </div>
+    <div class="form-group">
+        <label asp-for="Phone">Phone</label>
+        <input asp-for="Phone" class="form-control" value="@Model.Phone" type="tel" id="Phone" name="Phone" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="MedID">Medical Profession</label>
+        <select class="form-control" id="MedID" name="MedID">
+            <option>--select--</option>
+            @foreach (var r in @med)
+            {
+                @if (string.Equals(Model.MedID, r.Id))
+                {
+                    <option value="@r.Id" selected>@r.Name</option>
+                }
+                else
+                {
+                    <option value="@r.Id">@r.Name</option>
+                }
+              
+            }
+
+        </select>
+
+    </div>
+    <div>
+        <label asp-for="ShiftID">Shift </label>
+        <select class="form-control" id="ShiftID" name="ShiftID" value="@Model.ShiftID">
+            <option>--select--</option>
+
+            @foreach (var r in @shift)
+            {
+                @if (int.Parse(Model.ShiftID) == r.ShiftID)
+                {
+                    <option value="@r.ShiftID" selected>@r.ShiftName ---- @r.ShiftDescription</option>
+                }
+                else
+                {
+                    <option value="@r.ShiftID" >@r.ShiftName ---- @r.ShiftDescription</option>
+                }
+                
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <lable asp-for="Email">Email</lable>
+        <input asp-for="Email" class="form-control" type="email" value="@Model.Email" id="Email" name="Email" />
+    </div>
+
+    <div class="form-group">
+        <input class="m-5 btn-success" type="submit" value="Register" />
+    </div>
+</form>

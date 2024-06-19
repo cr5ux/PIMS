@@ -1,0 +1,111 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\sarma\\C#\\Afri\\PIMS\\PIMS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3FAB61C3-EF52-47BA-8548-43353CE09C0B}|PIMS\\PIMS.csproj|c:\\users\\sarma\\c#\\afri\\pims\\pims\\pims\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FAB61C3-EF52-47BA-8548-43353CE09C0B}|PIMS\\PIMS.csproj|solutionrelative:pims\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FAB61C3-EF52-47BA-8548-43353CE09C0B}|PIMS\\PIMS.csproj|c:\\users\\sarma\\c#\\afri\\pims\\pims\\pims\\controllers\\testresultcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FAB61C3-EF52-47BA-8548-43353CE09C0B}|PIMS\\PIMS.csproj|solutionrelative:pims\\controllers\\testresultcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FAB61C3-EF52-47BA-8548-43353CE09C0B}|PIMS\\PIMS.csproj|c:\\users\\sarma\\c#\\afri\\pims\\pims\\pims\\views\\testresult\\medication.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FAB61C3-EF52-47BA-8548-43353CE09C0B}|PIMS\\PIMS.csproj|solutionrelative:pims\\views\\testresult\\medication.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FAB61C3-EF52-47BA-8548-43353CE09C0B}|PIMS\\PIMS.csproj|c:\\users\\sarma\\c#\\afri\\pims\\pims\\pims\\views\\testresult\\adddiagnosistest.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3FAB61C3-EF52-47BA-8548-43353CE09C0B}|PIMS\\PIMS.csproj|solutionrelative:pims\\views\\testresult\\adddiagnosistest.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 381,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\sarma\\C#\\Afri\\PIMS\\PIMS\\PIMS\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "PIMS\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\sarma\\C#\\Afri\\PIMS\\PIMS\\PIMS\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "PIMS\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAIAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-06-18T10:54:18.789Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TestResultController.cs",
+              "DocumentMoniker": "C:\\Users\\sarma\\C#\\Afri\\PIMS\\PIMS\\PIMS\\Controllers\\TestResultController.cs",
+              "RelativeDocumentMoniker": "PIMS\\Controllers\\TestResultController.cs",
+              "ToolTip": "C:\\Users\\sarma\\C#\\Afri\\PIMS\\PIMS\\PIMS\\Controllers\\TestResultController.cs",
+              "RelativeToolTip": "PIMS\\Controllers\\TestResultController.cs",
+              "ViewState": "AQIAAIoAAAAAAAAAAAAAAJAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-06-18T10:32:02.225Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Medication.cshtml",
+              "DocumentMoniker": "C:\\Users\\sarma\\C#\\Afri\\PIMS\\PIMS\\PIMS\\Views\\TestResult\\Medication.cshtml",
+              "RelativeDocumentMoniker": "PIMS\\Views\\TestResult\\Medication.cshtml",
+              "ToolTip": "C:\\Users\\sarma\\C#\\Afri\\PIMS\\PIMS\\PIMS\\Views\\TestResult\\Medication.cshtml",
+              "RelativeToolTip": "PIMS\\Views\\TestResult\\Medication.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-06-18T09:55:25.777Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AddDiagnosisTest.cshtml",
+              "DocumentMoniker": "C:\\Users\\sarma\\C#\\Afri\\PIMS\\PIMS\\PIMS\\Views\\TestResult\\AddDiagnosisTest.cshtml",
+              "RelativeDocumentMoniker": "PIMS\\Views\\TestResult\\AddDiagnosisTest.cshtml",
+              "ToolTip": "C:\\Users\\sarma\\C#\\Afri\\PIMS\\PIMS\\PIMS\\Views\\TestResult\\AddDiagnosisTest.cshtml",
+              "RelativeToolTip": "PIMS\\Views\\TestResult\\AddDiagnosisTest.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABgAAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-06-18T09:41:36.831Z"
+            }
+          ]
+        },
+        {
+          "DockedHeight": 19,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

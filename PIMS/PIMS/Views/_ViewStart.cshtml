@@ -1,0 +1,44 @@
+﻿@using Microsoft.AspNetCore.Authorization;
+@using Microsoft.AspNetCore.Identity;
+
+@{
+	Layout = "_Layout";
+}
+
+
+
+@* @inject UserManager<IdentityUser> userManager
+@{
+	
+	IdentityUser user = await userManager.GetUserAsync(HttpContext.User);
+	var role = await userManager.GetRolesAsync(user);
+
+	foreach (var r in role)
+	{
+		if (r == "Admin")
+		{
+
+			Layout = "_Layout";
+		}
+		else if (r == "Receptionist")
+		{
+			Layout = "Reception";
+		}
+		else if (r == "Doctor")
+		{
+			Layout = "Doctor";
+		}
+		else if (r == "Nurse")
+		{
+			Layout = "Doctor";
+		}
+		else if (r == "Laboratorist" || r == "Radiologists")
+		{
+			Layout = "_Layout";
+		}
+
+
+	}
+
+
+} *@

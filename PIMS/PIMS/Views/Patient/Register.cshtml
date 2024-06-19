@@ -1,0 +1,18 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "Login";
+}
+@model Patient
+
+<h1>Patient Registered</h1>
+<h6>@Model.FullName</h6>
+<h6>@Model.PhoneNumber</h6>
+<h6>@Model.DateofBirth</h6>
+<h6>@Model.Address</h6>
+<h6>@Model.Email</h6>
+<h6>@Model.EmergencyContact</h6>
+
+<button>Edit Info</button>
+<button onclick="location.href='/MedicalHistory/Index'" >Add Medical History</button>

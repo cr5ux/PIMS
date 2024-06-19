@@ -1,0 +1,38 @@
+﻿@using Patient_IMS.Data;
+@{
+    var context = new DataContext();
+
+    var vaccine= (from v in context.Vaccines
+                   select v ).ToList(); 
+
+}
+<h1>Vaccine</h1>
+<hr />
+
+<form asp-action="Add" asp-controller="PatientVaccine" method="Post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label for="PatientID">Patient ID</label>
+        <input class="form-control" type="text" name="PatientID" value="@ViewBag.Id" readonly />
+    </div>
+  
+    <div class="form-group">
+        <label for="VaccineID">Vaccine ID</label>
+        <select class="form-control"  id="VaccineID" name="VaccineID">
+            <option>----Select----</option>
+
+            @foreach (var r in vaccine)
+            {
+                <option value=@r.VaccineID>@r.VaccineName</option>
+
+            }
+
+        </select>
+    </div>
+   
+    <div>
+        <input class="btn btn-success" type="submit" value="Submit" />
+    </div>
+    
+
+</form>

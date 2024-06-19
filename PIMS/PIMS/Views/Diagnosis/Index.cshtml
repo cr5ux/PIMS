@@ -1,0 +1,39 @@
+﻿
+@using Patient_IMS.Data
+@using PIMS.DTO
+@model IEnumerable<PatientPreDiagnosisInfo>
+
+<h1>Patients to Diagnose</h1>
+
+<table class="table table-sm table-hover table-striped mt-2">
+    <tr class="bg-success bg-gradient bg-opacity-75">
+        <th>Name</th>
+        <th>Age</th>
+        <th>Symptoms</th>
+        <th colspan=2>Action</th>
+    </tr>
+    @foreach (var user in @Model)
+    {
+        <tr>
+            <td>@user.PatientName</td>
+            <td>@user.DOB</td>
+            <td>@user.DiagnosisSymptoms</td>
+            <td>
+                <a class="btn btn-sm btn-success" asp-controller="Diagnosis"
+                    asp-action="Vitals" asp-route-id="@user.VisitationID">
+                    Check Vitals
+                </a>
+            </td>
+            <td>
+                <a class="btn btn-sm btn-success" asp-controller="Diagnosis"
+                    asp-action="Medical" asp-route-Id="@user.PatientID">
+                    Medical History
+                </a>
+            </td>
+           
+        </tr>
+
+        
+ 
+    }
+</table>

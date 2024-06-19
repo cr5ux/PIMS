@@ -1,0 +1,58 @@
+﻿@using Patient_IMS.Data
+@model IEnumerable<Patient> 
+
+<h1>Patients</h1>
+<hr />
+<form class="d-flex"asp-controller="Patient" asp-action="Search">
+    <input class="form-control me-2" type="search" placeholder="Search by username" name="username" aria-label="Search">
+    <button class="btn btn-success" type="submit">Search</button>
+</form>
+<br />
+<br />
+<a class="btn btn-success btn-sm" asp-controller ="Patient"
+                      asp-action="Add"> Add Patient</a>
+<table class="table table-sm  table-hover table-striped mt-2">
+    <tr class="bg-success bg-gradient bg-opacity-75">
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>DOB</th>
+        <th>Phone Number</th>
+        <th colspan=4>Action</th>
+    </tr>
+    @foreach (var user in @Model)
+    {
+        <tr>
+            <td>@user.PatientID</td>
+            <td>@user.FullName</td>
+            <td>@user.Email</td>
+            <td>@user.DateofBirth</td>
+            <td>@user.PhoneNumber</td>
+            <td>
+                <a class="btn btn-sm btn-success" asp-controller="Patient"
+                   asp-action="Edit" asp-route-id=@user.PatientID>
+                   Edit Info
+                </a>
+            </td>
+            <td>
+                <a class="btn btn-sm btn-success" asp-controller="Visitation"
+                   asp-action="Register" asp-route-id=@user.PatientID>
+                    Add Visitation
+                </a>
+            </td>
+            <td>
+                <a class="btn btn-sm btn-success" asp-controller="PatientVaccine"
+                   asp-action="Add" asp-route-id=@user.PatientID>
+                    Vaccination
+                </a>
+            </td>
+            <td>
+                <a class="btn btn-sm btn-success" asp-controller="Message"
+                   asp-action="Add" asp-route-id=@user.PatientID>
+                    Send Message
+                </a>
+            </td>
+
+        </tr>
+    }
+</table>

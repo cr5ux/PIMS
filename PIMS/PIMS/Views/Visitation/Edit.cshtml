@@ -1,0 +1,73 @@
+﻿
+@inject UserManager<IdentityUser> userManager;
+@using Microsoft.AspNetCore.Identity
+@using PIMS.Repository
+@using Patient_IMS.Data;
+@model Visitation
+@{
+    var context = new DataContext();
+
+    var med = await userManager.GetUsersInRoleAsync("Doctor");
+}
+
+<h1>Visitation</h1>
+<hr />
+<form asp-action="Update" asp-controller="Visitation" method="Post">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="form-group">
+
+            <label for="VisitationID"> VisitationID </label>
+            <input class="form-control" type="text" name="VisitationID" value=@Model.VisitationID readonly />
+
+        </div>
+        <div class="form-group">
+
+            <label for="PatientID"> PatientID </label>
+            <input class="form-control" type="text" name="PatientID" value=@Model.PatientID readonly />
+
+        </div>
+        <div class="form-group">
+            <label for="VisitDescription"> VisitDescription </label>
+            <input class="form-control" type="text" name="VisitDescription"  value=@Model.VisitDescription />
+
+        </div>
+  
+
+        <div class="form-group">
+            <label for="VisitDoctor"> Visit Doctor:</label>
+            <select class="form-select" id="VisitDoctor" name="MedicalProfessionalsID">
+                <option>----Select----</option>
+
+                @{
+                    MedicalProfessionalRepository Repository = new MedicalProfessionalRepository();
+                    // var med =await Repository.Inrole("Doctor");
+                    @foreach (var r in med)
+                    {
+                        var namme = Repository.NameFromId(@r.Id);
+
+                        @foreach (var n in namme)
+                        {
+                            @if (@r.Id == Model.MedicalProfessionalsID)
+                            {
+                                <option value=@r.Id selected>@n.FullName</option>
+                            }
+                            else
+                            {
+                                <option value=@r.Id>@n.FullName</option>
+                            }
+                        }
+                    }
+
+                }
+
+            </select>
+    </div>
+      
+        <div class="form-group">
+                <input class="btn btn-success" type="submit" value="Submit" />
+        </div>
+
+ 
+
+</form>

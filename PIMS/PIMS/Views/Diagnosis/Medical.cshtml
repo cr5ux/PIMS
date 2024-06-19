@@ -1,0 +1,205 @@
+﻿@using Patient_IMS.Data;
+@using PIMS.Repository;
+@{
+    var context = new DataContext();
+
+    int id =int.Parse( ViewBag.id);
+
+    PatientRepository patientRepository = new PatientRepository();
+    var medical = patientRepository.MedicalHistory(id);
+
+
+    PatientVaccineRepository patientVaccine = new PatientVaccineRepository();
+    var vaccine = patientVaccine.Vaccinetaken(id);
+
+    var patient = patientRepository.Patients(id);
+
+    DiagnosisRepository repository = new DiagnosisRepository();
+    var Diagnosis = repository.PToDiagnose(id);
+
+}
+
+<div class="justify-content-evenly">
+    <h1 class="font-MonotypeCorsiva">Patient's Medical and Vaccination History</h1>
+    <button onclick="window.print()"><i class="fa fa-print text-bluishGrey bg-light"></i></button>
+
+</div>
+<br />
+@foreach(var p in patient)
+{
+    <h2>@p.FullName</h2>
+}
+
+<br />
+<br />
+<hr />
+<h4>Vaccination History</h4>
+
+<table class="table table-sm table-hover table-striped mt-2">
+    <tr class="bg-success bg-gradient bg-opacity-75">
+        <th>Vaccine Name</th>
+        <th>Done By</th>
+    </tr>
+    @foreach(var v in vaccine)
+    {
+        <tr>
+            <td>@v.VaccineName</td>
+            <td>@v.MedicalProfessionalsID</td>
+        </tr>
+    }
+</table>
+
+<br />
+<br />
+<hr />
+<h4>Medical History</h4>
+
+<table class="table table-sm gap-4 table-responsive table-hover table-striped mt-2">
+    <tr class ="bg-success bg-gradient bg-opacity-75">
+        <th>Question 1</th>
+        <th>Question 2</th>
+    </tr>
+    @foreach (var m in medical)
+    {
+        <tr>
+            <td>@m.question1</td>
+            <td>@m.question2</td>
+        </tr>
+    }
+</table>
+
+
+<br />
+<br />
+<br />
+<br />
+
+<h3>Diagnosis History</h3>
+
+   <hr>
+    @foreach (var D in Diagnosis)
+    { 
+          
+            <h6>Diagnosis ID:  @D.DiagnosisID</h6>
+            <h6>Date:  @D.VisitationDate</h6>
+            <td>@D.DiagnosisDoctor</td>
+          
+               MedicalProfessionalRepository Repository = new MedicalProfessionalRepository();
+    @*
+                var name = Repository.NameFromId(@D.DiagnosisDoctor);
+                foreach (var n in name)
+                {
+                    <td>@n.FullName</td>
+                    }
+                 *@
+            
+         
+            <br /> 
+            <h5>Vitals</h5>
+    <table class="table table-sm gap-4 table-responsive table-hover table-striped mt-2">
+                 <tr class="bg-success bg-gradient bg-opacity-75">
+                    <th>Height</th>
+                    <th>Weight</th>
+                    <th>Temperature</th>
+                    <th>Heart Rate</th>
+                    <th>Blood Pressure</th>
+                    <th>Resparitory Rate</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Taken By</th>
+                </tr>
+      
+                @{
+                    var vitals = from r in context.Vitals
+                                    where r.DiagnosisID == D.DiagnosisID
+                                    select r;
+                }
+                
+                
+                    @foreach(var v in vitals)
+                    {
+                        <tr>
+            
+                            <td>@v.Height</td>
+                            <td>@v.Weight</td>
+                            <td>@v.Temperature</td>
+                            <td>@v.HeartRate</td>
+                            <td>@v.BloodPressure</td>
+                            <td>@v.RespiratoryRate</td>
+                            <td>@v.Date</td>
+                            <td>@v.Time</td>
+                        
+                            @{
+                                MedicalProfessionalRepository mRepository = new MedicalProfessionalRepository();
+
+                                var naame = Repository.NameFromId(@v.MedicalProfessionalsID);
+                                @foreach (var n in naame)
+                                {
+                                    <td>@n.FullName</td>
+                                }
+                            }
+                         </tr>
+                    }   
+            </table>
+
+
+            <h5>Medication and Test</h5>
+
+                TestResultRepository rep = new TestResultRepository();
+                var Medication = rep.MedicationD(id);
+
+
+                <table class="table table-sm gap-4 table-responsive table-hover table-striped mt-2">
+                     <tr class="bg-success bg-gradient bg-opacity-75">
+                        <th>Test Name</th>
+                        <th>Result</th>
+                        <th>Medication</th>
+                        <th>Done By</th>
+                        <th>Date</th>
+                    </tr>
+              
+                    @foreach(var med in Medication)
+                    {
+           
+                        <tr>
+                           <td>@med.TestName</td>
+                           <td><a href="https://localhost:7136/@med.ResultPath" target="_blank"><img src="@med.ResultPath" />View Result</a></td>
+               
+                           <td>@med.MedicationDescription</td>
+
+                            @{
+                                MedicalProfessionalRepository PRepository = new MedicalProfessionalRepository();
+                                var namme = PRepository.NameFromId(@med.DoneBY);
+                                @if (namme==null)
+                                {
+                                    <td>No test Done</td>
+                                }
+                                else
+                                {
+                                    @foreach(var n in namme)
+                                    {
+                                        <td>@n.FullName</td>
+                                    }
+                    
+                                }
+                                
+                            }
+                         
+                
+                           <td>@med.DoneDate</td>
+                        </tr>
+            
+                    }
+            </table>
+
+    <br />
+    <br />
+    <br />
+    }
+
+
+
+<a class="btn btn-sm btn-success" asp-controller="Diagnosis"
+   asp-action="Index" >
+    Back
+</a>

@@ -1,0 +1,45 @@
+﻿@using Patient_IMS.Data
+@using PIMS.DTO
+@using PIMS.Repository
+@model IEnumerable<TestandMedicationOrdered>
+
+<h1>Check Result</h1>
+<hr />
+
+
+<table class="table table-sm table-bordered mt-2">
+    <tr>
+        <th>Test Name</th>
+        <th>Result</th>
+        <th>Medication</th>
+        <th>Done By</th>
+        <th>Date</th>
+    </tr>
+
+    @foreach (var med in Model)
+    {
+
+        <tr>
+            <td>@med.TestName</td>
+            
+            <td><a href="https://localhost:7136/@med.ResultPath" target="_blank"><img src="@med.ResultPath" />View Result</a></td>
+
+            <td>@med.MedicationDescription</td>
+            @{
+                MedicalProfessionalRepository Repository = new MedicalProfessionalRepository();
+
+                var name = Repository.NameFromId(@med.DoneBY);
+                foreach (var n in name)
+                {
+                    <td>@n.FullName</td>
+                }
+            }
+            
+          
+
+            <td>@med.DoneDate</td>
+            <td><a asp-action="Medication" asp-controller="TestResult" asp-route-DID="@med.DiagnosisID" class="btn btn-success">Add Medication</a></td>
+        </tr>
+
+    }
+</table>

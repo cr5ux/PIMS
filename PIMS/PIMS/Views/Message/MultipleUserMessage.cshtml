@@ -1,0 +1,53 @@
+﻿@using PIMS.Models
+@model IEnumerable<Patient>
+@{
+}
+<form method="post" asp-action="MultipleUserMessage" asp-controller="Message">
+
+    <div class="form-group">
+        <table class="table table-sm  table-hover table-striped mt-2">
+            <tr class="bg-success bg-gradient bg-opacity-75">
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>DOB</th>
+                <th>Phone Number</th>
+            </tr>
+            @foreach (var user in @Model)
+            {
+                <tr>
+                    <td><input type="checkbox" name="PatientID" value="@user.PatientID" /></td>
+                    <td>@user.FullName</td>
+                    <td>@user.Email</td>
+                    <td>@user.DateofBirth</td>
+                    <td>@user.PhoneNumber</td>
+
+                </tr>
+            }
+        </table>
+    </div>
+    <div class="form-group">
+        <label for="MessageDescription">Message</label>
+        <textarea class="form-control" name="Message" id="MessageDescription"></textarea>
+    </div>
+    <br />
+    <div class="form-group">
+        <input class="btn btn-success" type="Submit" value="send" />
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</form>

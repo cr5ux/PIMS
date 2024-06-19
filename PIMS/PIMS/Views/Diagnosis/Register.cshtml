@@ -1,0 +1,19 @@
+﻿
+<h1>Diagnosis</h1>
+<hr />
+<form asp-action="Add" asp-controller="Diagnosis" method="Post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label for="DiagnosisID">Diagnosis ID</label>
+        <input class="form-control" type="text" id="Diagnosis" value="@ViewBag.Idd" name="DiagnosisID" readonly />
+    </div>
+    <div class="form-group">
+        <label for="DiagnosisSymptoms">Symptoms</label>
+        <input class="form-control" type="text-area" id="Diagnosis" name="DiagnosisSymptoms"/>
+    </div>
+    <div class="form-group">
+        <input class="m-5 btn-outline-primary" type="submit" value="Add Test" />
+       
+    </div>
+
+</form>
