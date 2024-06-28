@@ -50,7 +50,8 @@ namespace PIMS.Repository
                               v.Patient.FullName,
                               v.Patient.Email,
                               name = v.MedicalProfessionals.FullName,
-                              v.Vaccine.VaccineName
+                              v.Vaccine.VaccineName,
+                              v.PatientVaccineID
                           };
 
             foreach ( var v in vaccine )
@@ -62,6 +63,7 @@ namespace PIMS.Repository
                 patientVaccination.MedicalProfessionalsID = v.name;
                 patientVaccination.Email= v.Email;
                 patientVaccination.VaccineName=v.VaccineName;
+                patientVaccination.PatientvaccinationID = v.PatientVaccineID;
 
                 PV.Add( patientVaccination );
 			}

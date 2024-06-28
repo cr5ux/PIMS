@@ -11,26 +11,26 @@ namespace PIMS.Repository
         DataContext context = new DataContext();
 
 
-        //Tests Ordered
-        public IQueryable testsOrdered()
-        {
+        ////Tests Ordered
+        //public IQueryable testsOrdered()
+        //{
 
-            var testsOrdered = from TR in context.TestResults
-                               join T in context.Test
-                               on TR.TestID equals T.TestID
-                               join V in context.Vitals
-                               on TR.DiagnosisID equals V.DiagnosisID
-                               join Vis in context.Visitations
-                               on V.VisitationID equals Vis.VisitationID
-                               join MP in context.MedicalProfessionals
-                               on Vis.MedicalProfessionalsID equals MP.Id
-                               join P in context.Patients
-                               on Vis.PatientID equals P.PatientID
-                               where TR.Date >= DateOnly.FromDateTime(DateTime.Now.Date.AddDays(-3)) && TR.TestID > 1
-                               select new { P.FullName, TR.Date, TR.Time, T.TestName, TR.ResultPath, Mp = MP.FullName };
-            return testsOrdered;
+        //    var testsOrdered = from TR in context.TestResults
+        //                       join T in context.Test
+        //                       on TR.TestID equals T.TestID
+        //                       join V in context.Vitals
+        //                       on TR.DiagnosisID equals V.DiagnosisID
+        //                       join Vis in context.Visitations
+        //                       on V.VisitationID equals Vis.VisitationID
+        //                       join MP in context.MedicalProfessionals
+        //                       on Vis.MedicalProfessionalsID equals MP.Id
+        //                       join P in context.Patients
+        //                       on Vis.PatientID equals P.PatientID
+        //                       where TR.Date >= DateOnly.FromDateTime(DateTime.Now.Date.AddDays(-3)) && TR.TestID > 1
+        //                       select new { P.FullName, TR.Date, TR.Time, T.TestName, TR.ResultPath, Mp = MP.FullName };
+        //    return testsOrdered;
 
-        }
+        //}
 
 
 
@@ -122,7 +122,7 @@ namespace PIMS.Repository
             var Medication = from Med in context.TestResults
                              join Test in context.Test
                              on Med.TestID equals Test.TestID
-                             where Med.DiagnosisID == DiagnosisID
+                             where Med.DiagnosisID == DiagnosisID 
                              select new { Med.ResultPath, Test.TestName, Med.Date, Med.MedicalProfessionalsID, Med.MedicationDescription,Med.DiagnosisID };
 
             foreach (var v in Medication)
@@ -137,6 +137,7 @@ namespace PIMS.Repository
                 TTM.DoneDate = v.Date;
 
                 TTM.DoneBY = v.MedicalProfessionalsID;
+                
                 TTM.DiagnosisID = v.DiagnosisID;
 
 
@@ -148,8 +149,9 @@ namespace PIMS.Repository
             return TM;
         }
 
+        //Result of Patients of doctor with this Medical ProfessionalID
 
-        public List<TestandMedicationOrdered> ResultOfPatient()
+        public List<TestandMedicationOrdered> ResultOfPatient(string MedID)
         {
             List <TestandMedicationOrdered> TM = new List<TestandMedicationOrdered>();
 
@@ -160,7 +162,7 @@ namespace PIMS.Repository
             var ML = (from s in context.TestResults
                       join r in d
                       on s.DiagnosisID equals r.DiagnosisID
-                      where s.ResultPath != null && s.Date >= DateOnly.FromDateTime(DateTime.Now.AddDays(-7)) && s.TestID > 1
+                      where s.ResultPath != null && s.Date >= DateOnly.FromDateTime(DateTime.Now.AddDays(-7)) && s.TestID > 1 && r.MedicalProfessionalsID == MedID
                       select new { s.Date, s.MedicalProfessionalsID, VisDate = r.Date, MedDiag = r.MedicalProfessionalsID, r.FullName, r.PhoneNumber, r.DiagnosisID }).Distinct();
            
             foreach(var m in ML)

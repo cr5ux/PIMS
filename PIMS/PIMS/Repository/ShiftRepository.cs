@@ -43,6 +43,8 @@ namespace PIMS.Repository
 
         }
 
+
+       //Number of  patients  from Medical Professional ID  
         public int returnNumberOfPatients(string MedID)
         {
 

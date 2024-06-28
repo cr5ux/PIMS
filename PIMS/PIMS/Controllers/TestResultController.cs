@@ -197,10 +197,15 @@ namespace Patient_IMS.Controllers
             return View();
         }
         [HttpPost]
-        public async Task<IActionResult> UploadResultAsync(string TestResultID, IFormFile Result)
+        public async Task<IActionResult> UploadResult(string TestResultID, IFormFile Result)
         {
+
             IdentityUser user = await userManager.GetUserAsync(HttpContext.User);
             var context = new DataContext();
+
+            var T = context.TestResults.Find(int.Parse(TestResultID));
+
+
             TestResult TR = new TestResult();
             TR=context.TestResults.Find(int.Parse(TestResultID));
 
@@ -218,19 +223,38 @@ namespace Patient_IMS.Controllers
 
 			
 
+            if(T.ResultPath == null)
+            {
+                TestResultRepository testResultRepository = new TestResultRepository();
+                var pt = testResultRepository.PatientIDFromTRID(int.Parse(TestResultID));
 
-            TestResultRepository testResultRepository = new TestResultRepository();
-            var pt=testResultRepository.PatientIDFromTRID(int.Parse(TestResultID));
+
+                Message Mess = new Message();
+                Mess.MessageDescription = "Your Result is Ready";
+                Mess.Datetime = DateTime.Now;
+                Mess.MedicalProfessionalsID = user.Id;
+                Mess.PatientID = pt;
+
+                context.Message.Add(Mess);
+                context.SaveChanges();
+            }
+            else
+            {
+                TestResultRepository testResultRepository = new TestResultRepository();
+                var pt = testResultRepository.PatientIDFromTRID(int.Parse(TestResultID));
 
 
-			Message Mess = new Message();
-			Mess.MessageDescription = "Your Result is Ready";
-			Mess.Datetime = DateTime.Now;
-			Mess.MedicalProfessionalsID = user.Id;
-			Mess.PatientID = pt;
+                Message Mess = new Message();
+                Mess.MessageDescription = "Your Result has been Changed";
+                Mess.Datetime = DateTime.Now;
+                Mess.MedicalProfessionalsID = user.Id;
+                Mess.PatientID = pt;
 
-			context.Message.Add(Mess);
-			context.SaveChanges();
+                context.Message.Add(Mess);
+                context.SaveChanges();
+            }
+
+
 
 			return RedirectToAction("Index");
 
@@ -240,9 +264,10 @@ namespace Patient_IMS.Controllers
 
         [Authorize (Roles ="Doctor")]  
         [HttpGet]
-        public IActionResult CheckResult(string id)
+        public async Task<IActionResult> CheckResult(string id)
         {
-            
+
+           
 
             TestResultRepository repository = new TestResultRepository();
             var M = repository.MedicationD(int.Parse(id));
@@ -252,13 +277,16 @@ namespace Patient_IMS.Controllers
             return View(M);
         }
 
+
         [Authorize(Roles = "Doctor")]
         [HttpGet]
-        public IActionResult PatientResults()
+        public async Task<IActionResult> PatientResults()
         {
+            IdentityUser user = await userManager.GetUserAsync(HttpContext.User);
+
             TestResultRepository repository = new TestResultRepository();
             
-            return View(repository.ResultOfPatient());
+            return View(repository.ResultOfPatient(user.Id));
         }
 
 

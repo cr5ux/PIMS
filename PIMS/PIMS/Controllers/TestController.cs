@@ -40,7 +40,7 @@ namespace Patient_IMS.Controllers
         }
 
 
-        [Authorize(Roles = "Admin")]
+     
         [HttpGet]
         public IActionResult search(string name)
         {
@@ -61,7 +61,7 @@ namespace Patient_IMS.Controllers
 
             var context = new DataContext();
 
-            test=context.Test.Find(int.Parse(id));
+            test = context.Test.Find(int.Parse(id));
             test.IsActive=false;
 
             context.Test.Update(test);

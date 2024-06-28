@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Patient_IMS.Data;
 using Patient_IMS.Models;
 using PIMS.Repository;
-
+ 
 namespace Patient_IMS.Controllers
 {
     public class VaccineController : Controller

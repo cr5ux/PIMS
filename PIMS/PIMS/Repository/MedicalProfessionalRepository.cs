@@ -39,7 +39,7 @@ namespace PIMS.Repository
         {
             IdentityUser user;
 
-           return (List<IdentityUser>)await userManager.GetUsersInRoleAsync(role) ;
+            return (List<IdentityUser>)await userManager.GetUsersInRoleAsync(role);
 
 
         }

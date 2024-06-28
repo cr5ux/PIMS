@@ -20,7 +20,7 @@ namespace Patient_IMS.Data
         }
 
         public DbSet<Diagnosis> Diagnosis { get; set; }
-        public DbSet<MedicalProfessionals> MedicalProfessionals { get; set; }
+        public DbSet<MedicalProfessionals> MedicalProfessionals { get; set; } //Identity User
         public DbSet<MedicalHistory> MedicalHistory { get; set; }
 
         public DbSet<Patient> Patients { get; set; }

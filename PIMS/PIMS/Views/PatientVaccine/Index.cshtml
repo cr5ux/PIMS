@@ -18,15 +18,17 @@
             <td>@user.PatientName</td>
             <td>@user.Email</td>
             <td>@user.VaccineName</td>
-            <td>
-                <a class="btn btn-sm btn-success" asp-controller="PatientVaccine"
-                   asp-action="AddMed" asp-route-id=@user.PatientID>
-                 Add
-                </a>
-            </td>
+
             @if (user.MedicalProfessionalsID == null)
             {
                 <td>not Added </td>
+
+                <td>
+                    <a class="btn btn-sm btn-success" asp-controller="PatientVaccine"
+                       asp-action="AddMed" asp-route-id=@user.PatientvaccinationID>
+                        Add
+                    </a>
+                </td>
             }
             else
             {

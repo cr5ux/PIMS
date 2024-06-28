@@ -16,7 +16,7 @@
                        join P in context.Patients
                        on Vis.PatientID equals P.PatientID
                        where TR.Date >= DateOnly.FromDateTime(DateTime.Now.Date.AddDays(-3)) && TR.TestID>1
-                       select new { P.FullName,TR.Date, TR.Time, T.TestName, TR.ResultPath,Mp=MP.FullName }; //fix
+                       select new { P.PatientID,P.FullName,TR.Date, TR.Time, T.TestName, TR.ResultPath,Mp=MP.FullName }; //fix
 
     
 }

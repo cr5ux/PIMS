@@ -284,3 +284,4 @@ C:\Users\sarma\C#\Afri\PIMS\PIMS\PIMS\obj\Debug\net8.0\refint\PIMS.dll
 C:\Users\sarma\C#\Afri\PIMS\PIMS\PIMS\obj\Debug\net8.0\PIMS.pdb
 C:\Users\sarma\C#\Afri\PIMS\PIMS\PIMS\obj\Debug\net8.0\PIMS.genruntimeconfig.cache
 C:\Users\sarma\C#\Afri\PIMS\PIMS\PIMS\obj\Debug\net8.0\ref\PIMS.dll
+C:\Users\sarma\C#\Afri\PIMS\PIMS\PIMS\obj\Debug\net8.0\PIMS.sourcelink.json

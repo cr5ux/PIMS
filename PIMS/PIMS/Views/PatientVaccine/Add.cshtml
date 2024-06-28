@@ -3,6 +3,7 @@
     var context = new DataContext();
 
     var vaccine= (from v in context.Vaccines
+                    where v.IsActive== true
                    select v ).ToList(); 
 
 }

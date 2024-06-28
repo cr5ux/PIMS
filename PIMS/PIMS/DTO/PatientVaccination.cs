@@ -12,6 +12,8 @@
 		public string MedicalProfessionalsID { get; set; }
 
 		public string VaccineName { get; set; }
+
+		public int PatientvaccinationID {  get; set; }
 	}
 
 }
