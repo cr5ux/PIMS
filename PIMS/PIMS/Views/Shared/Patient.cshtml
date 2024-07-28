@@ -41,9 +41,9 @@
                 <li class="nav-item">
                     <a class="nav-link text-light" asp-area="" asp-controller="Visitation" asp-action="Schedule"><i class="fa-solid fa-calendar-days"></i> Schedule Appointment</a>
                 </li>
-              @*   <li class="nav-item">
+                <li class="nav-item">
                     <a class="nav-link text-light" asp-area="" asp-controller="Visitation" asp-action="EditScheduleIndex">Edit Appointment</a>
-                </li> *@
+                </li>
                 <li class="nav-item">
                     <a class="nav-link text-light" asp-area="" asp-controller="Patient" asp-action="Medical" asp-route-id=@TempData["PatientID"]><i class="fa-solid fa-folder-open"></i> Medical Report</a>
                 </li>
@@ -61,6 +61,38 @@
                 </li>
             </ul>
          </div>
+
+        <div class="col-2 p-0 container" id="sidebar2">
+            <ul class="nav navbar-expand-sm  flex-column p-0 box-shadow bg-bluishGrey bg-gradient h-100 pb-5 pt-2 list-unstyled components">
+                <li class="nav-item">
+                    <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="HomePatient"><i class="fa fa-home"></i></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link  text-light" asp-controller="Patient" asp-action="EditProfile"><i class="fa-solid fa-pen-to-square"></i></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-light" asp-area="" asp-controller="Visitation" asp-action="Schedule"><i class="fa-solid fa-calendar-days"></i></a>
+                </li>
+                @*   <li class="nav-item">
+                <a class="nav-link text-light" asp-area="" asp-controller="Visitation" asp-action="EditScheduleIndex">Edit Appointment</a>
+                </li> *@
+                <li class="nav-item">
+                    <a class="nav-link text-light" asp-area="" asp-controller="Patient" asp-action="Medical" asp-route-id=@TempData["PatientID"]><i class="fa-solid fa-folder-open"></i></a>
+                </li>
+                @{
+                    TempData.Keep("PatientID");
+                }
+                <li class="nav-item">
+                    <a class="nav-link text-light" asp-area="" asp-controller="PatientVaccine" asp-action="VaccineSchedule" asp-route-id=@TempData["PatientID"]></a>
+                </li>
+                @{
+                    TempData.Keep("PatientID");
+                }
+                <li class="nav-item">
+                    <a class="nav-link text-light" asp-area="" asp-controller="Patient" asp-action="PatientSignIn"><i class="fa-solid fa-power-off"></i></a>
+                </li>
+            </ul>
+        </div>
             
         <div class="col p-lg-5 pt-lg-3">
             <main role="main" class="container table-responsive p-2 mb-0 ">
@@ -70,6 +102,13 @@
                 <div class="container">
                     &copy; 2024 - Patient_IMS - <a asp-area="" asp-controller="Home" asp-action="Privacy"><i class="fa-solid fa-lock"></i>  Privacy</a>
                 </div>
+                <br>
+           @*      <aside class="text-center">
+                    <a href="https://www.facebook.com" class="h3"><i class="fa-brands fa-facebook  text-bluishGrey " ></i></a>
+                    <a href="https://www.twitter.com" class="h3"><i class="fa-brands fa-twitter  text-bluishGrey "></i></a>
+                    <a href="https://www.instagram.com" class="h3"><i class="fa-brands fa-instagram  text-bluishGrey"></i></a>
+                    <a href="https://www.pinterest.com" class="h3"><i class="fa-brands fa-pinterest  text-bluishGrey"></i></a>
+                </aside> *@
             </footer>
         </div>
 

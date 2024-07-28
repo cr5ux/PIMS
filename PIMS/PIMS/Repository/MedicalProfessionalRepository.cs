@@ -45,5 +45,14 @@ namespace PIMS.Repository
         }
 
 
+
+        public List<MedicalProfessionals> MedProfessionalSpeciality(string speciality)
+        {
+          var Med = context.MedicalProfessionals.Where(x => String.Equals(x.Speciality, speciality)).ToList();
+
+               return Med;
+
+
+        }
     }
 }

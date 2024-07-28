@@ -121,13 +121,13 @@ namespace Patient_IMS.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Receptionist")]
-        public IActionResult search(string username)
+        //[Authorize(Roles = "Receptionist")]
+        public IActionResult search(string FullName)
         {
             PatientRepository patientRepository = new PatientRepository();
         
 
-            return View("Index", patientRepository.patientFromUsername(username));
+            return View("Index", patientRepository.patientFromUsername(FullName));
 
         }
 

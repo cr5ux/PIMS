@@ -47,3 +47,21 @@ body {
 
     transition: 0.5s;
 }
+
+@media(max-width:635px)
+{
+    #sidebar {
+        width: 100%
+    }
+    #sidebar2 {
+        width: 0;
+        visibility:hidden
+    }
+}
+@media(min-width:635px) {
+    #sidebar {
+        width: 200px;
+    }
+
+}
+}

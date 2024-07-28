@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = "Home Page";
 
-
+    var c = 100;
 }
 @* <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.min.js" integrity="sha512-L0Shl7nXXzIlBSUUPpxrokqq4ojqgZFQczTYlGjzONGTDAcLremjwaWv5A+EDLnxhQzY5xUZPWLOLqYRkY0Cbw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> *@
 
@@ -12,7 +12,9 @@
 
         <div class="col container rounded p-4 bg-success bg-gradient bg-opacity-75 ">
             <h4>Patients</h4>
-            <h6>@Model.count[0]</h6>
+            <h6> @Model.count[0]</h6>
+          
+           
             </div>
         <div class="col container rounded p-4 bg-success bg-gradient bg-opacity-75 ">
                 
@@ -30,7 +32,17 @@
         </div>
 
     </div>
-
+@*     <div class="row table-responsive">
+        <table>
+            @for (int i = 0; i <= 10; i++)
+            {
+                <div class="card col">
+                    <div class="card-body col-10"></div>
+                    <div class="card-footer  bg-success bg-opacity-75 bg-gradient text-white">@DateTime.Now.ToString("dddd, dd MMMM yyyy")</div>
+                </div>
+            }
+        </table>
+    </div> *@
     <div id="BarCal" class="row gap-3">
 
         <div id="Calander" class="col-4 container justify-content-center align-content-center rounded text-success bg-gradient ">

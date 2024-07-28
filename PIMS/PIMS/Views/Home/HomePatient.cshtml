@@ -22,12 +22,12 @@
          
             @if (Model.patientSchedules.Any())
             {
-                   //?? why is not working
                 <table class="table table-sm gap-4 table-hover table-striped mt-2">
                     <tr class="bg-bluishGrey bg-gradient bg-opacity-75 text-white">
                         <th>Visit Description</th>
                         <th>Visit Doctor</th>
                         <th>Visit Date</th>
+                        <th>Action</th>
                     </tr>
                     @foreach (var p in @Model.patientSchedules)
                     {
@@ -45,6 +45,7 @@
                             }
 
                             <td>@p.Date</td>
+                            <td><a class="btn btn-bluishGrey" asp-area="" asp-controller="Visitation" asp-route-VisitationID="@p.VisitationID" asp-action="EditSchedule">Edit</a></td>
                         </tr>
                     }
                 </table>

@@ -25,7 +25,7 @@ namespace PIMS.Repository
             //               select new { p.PatientID, p.FullName, p.Email, v.VisitationID,name=v.MedicalProfessionals.FullName };
 
             var patients = from v in dataContext.Visitations
-                           where v.Date == DateOnly.FromDateTime(DateTime.Now)
+                           where v.Date <= DateOnly.FromDateTime(DateTime.Now)
                            select new { v.PatientID, v.VisitationID,v.Patient.FullName,v.Patient.Email, name = v.MedicalProfessionals.FullName,v.IsScheduled };
 
             foreach (var p in patients)
@@ -62,7 +62,7 @@ namespace PIMS.Repository
             var patients = (from v in dataContext.Visitations
                            join vv in vit
                            on v.VisitationID equals vv.VisitationID
-                           where v.Date == DateOnly.FromDateTime(DateTime.Now)
+                           where v.Date <= DateOnly.FromDateTime(DateTime.Now)
                            select new { v.PatientID, v.VisitationID, v.Patient.FullName, v.Patient.Email, name = v.MedicalProfessionals.FullName }).ToList();
 
             foreach (var p in patients)

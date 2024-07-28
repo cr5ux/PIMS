@@ -8,41 +8,57 @@
 
 @{
         var med = await userManager.GetUsersInRoleAsync("Doctor");
+    var s = ViewBag.spec as List<MedicalProfessionals>;
 }
 <h1>Visitation</h1>
 <hr />
-<form asp-action="searchVis" asp-controller="Visitation">
-    <div asp-validation-summary="All" class="text-danger"></div>
-    <div class="form-group">
-        <div class="form-group">
-            <input type="text" class="form-control" name="PatientID" id="patientID" value="@ViewBag.Id" readonly  hidden/>
-        </div>
-        <label for="VisitDoctor"> Visit Doctor</label>
-        <select class="form-select" id="VisitDoctor" name="id">
-            <option>----Select----</option>
 
-            @{
-                MedicalProfessionalRepository Repository = new MedicalProfessionalRepository();
-
-                @foreach (var r in med)
-                {
-                    var namme = Repository.NameFromId(@r.Id);
-
-                    @foreach (var n in namme)
-                    {
-                        <option value=@r.Id>@n.FullName</option>
-                    }
-                }
-
-            }
-
-        </select>
-        </div>
-        <div class="form-group">
-                <button class="btn btn-success" type="submit">Search</button>
-        </div>
-</form>
 <br />
+<div class="row">
+    <div class="col-7">
+        <form asp-action="searchVis" asp-controller="Visitation">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="form-group">
+                <div class="form-group">
+                    <input type="text" class="form-control" name="PatientID" id="patientID" value="@ViewBag.Id" readonly hidden />
+                </div>
+                <label for="VisitDoctor"> Visit Doctor</label>
+                <select class="form-select" id="VisitDoctor" name="id">
+                    <option>----Select----</option>
+
+                    @{
+                        MedicalProfessionalRepository Repository = new MedicalProfessionalRepository();
+
+                        @foreach (var r in med)
+                        {
+                            var namme = Repository.NameFromId(@r.Id);
+
+                            @foreach (var n in namme)
+                            {
+                                <option value=@r.Id>@n.FullName</option>
+                            }
+                        }
+
+                    }
+
+                </select>
+            </div>
+            <div class="form-group">
+                <button class="btn btn-success" type="submit">Search</button>
+            </div>
+        </form>
+    </div>
+    <div class="col">
+        <form asp-action="FilterVis" asp-controller="Visitation">
+            <div class="form-group">
+                <lable for="spec">Filter</lable>
+                <input type="text" class="form-control col-sm-3" placeholder="Search by Speciality" name="speciality" id="spec">
+                <button class="btn btn-success text-light" type="submit">Search</button>
+            </div>
+        </form>
+    </div>
+
+</div>
 @if (Model != null)
 {
     <ul class="list-group">
@@ -62,6 +78,21 @@
 
     </ul>
 
+}
+@if (s != null)
+{
+
+    <table class="table table-sm  table-hover table-striped mt-2">
+        <tr>
+            <th>FullName</th>
+        </tr>
+        @foreach (var v in s)
+        {
+            <tr>
+                <td>@v.FullName</td>
+            </tr>
+        }
+    </table>
 }
 
 <br />

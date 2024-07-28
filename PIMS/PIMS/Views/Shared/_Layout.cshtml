@@ -19,28 +19,28 @@
   
     <header class="text-light bg-success bg-gradient font-monoscope container-fluid">
         <nav class="navbar navbar-light d-flex flex-row justify-content-between p-2" asp-area="" asp-controller="Home" asp-action="Index">
-           <div>
+           <div class="align-content-center"> 
 
              <h5>
-                <button class="btn text-light" type="button" >
-                    <span class="navbar-toggler-icon text-light" onclick="openNav()"></span>
+                <button class="btn text-light" type="button" onclick="openNav()">
+                    <span class="navbar-toggler-icon text-light" ></span>
                 </button>@TempData["FullName"]
             </h5>
             </div>
             <div class="d-inline-flex">
                 <ul class="nav">
                     <li class="nav-item">
-                        <a class="nav-link  text-light" asp-controller="Home" asp-action="Index">Home</a>
+                        <a class="nav-link h6 text-light" asp-controller="Home" asp-action="Index">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link  text-light" asp-controller="Medical" asp-action="EditProfile">Edit Profile</a>
+                        <a class="nav-link h6 text-light" asp-controller="Medical" asp-action="EditProfile">Edit Profile</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        <a class="nav-link h6 text-light" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="Medical" asp-action="signIn">Sign Out</a>
+                        <a class="nav-link  h6 text-light" asp-area="" asp-controller="Medical" asp-action="signIn">Sign Out</a>
                     </li>
                 </ul>
 
@@ -59,35 +59,35 @@
         <div class="col-2 p-0 container" id="sidebar">
             <ul class="nav flex-column p-0 box-shadow bg-success bg-gradient h-100 pb-5 pt-2">
                     <li class="nav-item">
-                    <a class="nav-link  text-light" asp-controller="Home" asp-action="Index"><i class="fa fa-home"></i>  Home</a>
+                        <a class="nav-link  text-light" asp-controller="Home" asp-action="Index"><i class="fa fa-home"></i>  Home</a>
                     </li>
                     <li class="nav-item">
-                    <a class="nav-link  text-light" asp-controller="Medical" asp-action="EditProfile"><i class="fa-solid fa-pen-to-square"></i>  Edit Profile</a>
+                        <a class="nav-link  text-light" asp-controller="Medical" asp-action="EditProfile"><i class="fa-solid fa-pen-to-square"></i>  Edit Profile</a>
                     </li>
                     @if (String.Equals(TempData["Role"], "Doctor"))
                     {
                         <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="Diagnosis" asp-action="Index"><i class="fa-solid fa-stethoscope"></i>  Diagnosis</a>
+                         <a class="nav-link text-light" asp-area="" asp-controller="Diagnosis" asp-action="Index"><i class="fa-solid fa-stethoscope"></i>  Diagnosis</a>
                         </li>
 
                         <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="TestResult" asp-action="PatientResults"><i class="fa-regular fa-clipboard"></i>  Test Result</a>
+                            <a class="nav-link text-light" asp-area="" asp-controller="TestResult" asp-action="PatientResults"><i class="fa-regular fa-clipboard"></i>  Test Result</a>
                         </li>
                         TempData.Keep("Role");
                     }
                     @if (String.Equals(TempData["Role"], "Receptionist"))
                     {
                         <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="Patient" asp-action="Index"><i class="fa-solid fa-user"></i>  Patient</a>
+                            <a class="nav-link text-light" asp-area="" asp-controller="Patient" asp-action="Index"><i class="fa-solid fa-user"></i>  Patient</a>
                         </li>
                         <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="Visitation" asp-action="Index"><i class="fa-solid fa-hospital"></i>  Visitation</a>
+                             <a class="nav-link text-light" asp-area="" asp-controller="Visitation" asp-action="Index"><i class="fa-solid fa-hospital"></i>  Visitation</a>
                         </li>
                         <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="PatientVaccine" asp-action="Index"><i class="fa-solid fa-syringe"></i>  Vaccination</a>
+                            <a class="nav-link text-light" asp-area="" asp-controller="PatientVaccine" asp-action="Index"><i class="fa-solid fa-syringe"></i>  Vaccination</a>
                         </li>
                         <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="TestResult" asp-action="TestsOrdered"><i class="fa-solid fa-list"></i> Tests Ordered</a>
+                            <a class="nav-link text-light" asp-area="" asp-controller="TestResult" asp-action="TestsOrdered"><i class="fa-solid fa-list"></i> Tests Ordered</a>
                         </li>
 
                         TempData.Keep("Role");
@@ -99,7 +99,7 @@
                     </li>
 
                         <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="Vital" asp-action="Index"><i class="fa-solid fa-heart-pulse"></i>  Vitals</a>
+                            <a class="nav-link text-light" asp-area="" asp-controller="Vital" asp-action="Index"><i class="fa-solid fa-heart-pulse"></i>  Vitals</a>
                         </li>
 
                         TempData.Keep("Role");
@@ -114,46 +114,143 @@
                     @if (String.Equals(TempData["Role"], "Admin"))
                     {
                         <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="Patient" asp-action="Index"><i class="fa-solid fa-user"></i>  Patient</a>
+                             <a class="nav-link text-light" asp-area="" asp-controller="Patient" asp-action="Index"><i class="fa-solid fa-user"></i>  Patient</a>
                         </li>
                         <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="Message" asp-action="Index"><i class="fa-solid fa-message"></i>  Messages</a>
+                             <a class="nav-link text-light" asp-area="" asp-controller="Message" asp-action="Index"><i class="fa-solid fa-message"></i>  Messages</a>
                         </li>
                         <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="Medical" asp-action="Index"><i class="fa-solid fa-user-doctor"></i>  Medical Professional</a>
+                             <a class="nav-link text-light" asp-area="" asp-controller="Medical" asp-action="Index"><i class="fa-solid fa-user-doctor"></i>  Medical Professional</a>
                         </li>
                         <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="Role" asp-action="Index"><i class="fa-solid fa-briefcase"></i>  Medical Profession</a>
+                              <a class="nav-link text-light" asp-area="" asp-controller="Role" asp-action="Index"><i class="fa-solid fa-briefcase"></i>  Medical Profession</a>
                         </li>
                         <li class="nav-item">
-                        <a class="nav-link text-light" asp-area="" asp-controller="Shift" asp-action="Index"><i class="fa-solid fa-clock"></i>  Shift</a>
+                             <a class="nav-link text-light" asp-area="" asp-controller="Shift" asp-action="Index"><i class="fa-solid fa-clock"></i>  Shift</a>
                         </li>
 
                         TempData.Keep("Role");
                     }
 
                     <li class="nav-item">
-                    <a class="nav-link text-light" asp-area="" asp-controller="Test" asp-action="Index"><i class="fa-solid fa-vials"></i>  Test</a>
+                         <a class="nav-link text-light" asp-area="" asp-controller="Test" asp-action="Index"><i class="fa-solid fa-vials"></i>  Test</a>
                     </li>
                     <li class="nav-item">
-                    <a class="nav-link text-light" asp-area="" asp-controller="Vaccine" asp-action="Index"><i class="fa-solid fa-virus-slash"></i>  Vaccine</a>
+                         <a class="nav-link text-light" asp-area="" asp-controller="Vaccine" asp-action="Index"><i class="fa-solid fa-virus-slash"></i>  Vaccine</a>
                     </li>
                     <li class="nav-item">
-                    <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Privacy"><i class="fa-solid fa-lock"></i>  Privacy</a>
+                        <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Privacy"><i class="fa-solid fa-lock"></i>  Privacy</a>
                     </li>
                     <li class="nav-item">
-                    <a class="nav-link text-light" asp-area="" asp-controller="Medical" asp-action="signIn"><i class="fa-solid fa-power-off"></i>  Sign Out</a>
+                         <a class="nav-link text-light" asp-area="" asp-controller="Medical" asp-action="signIn"><i class="fa-solid fa-power-off"></i>  Sign Out</a>
                     </li>
                 </ul>
         </div>
+        <div class="col-2 p-0 container hidden" id="sidebar2">
+            <ul class="nav flex-column p-0 box-shadow bg-success bg-gradient h-100 pb-5 pt-2">
+                <li class="nav-item">
+                    <a class="nav-link  text-light" asp-controller="Home" asp-action="Index"><i class="fa fa-home"></i></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link  text-light" asp-controller="Medical" asp-action="EditProfile"><i class="fa-solid fa-pen-to-square"></i></a>
+                </li>
+                @if (String.Equals(TempData["Role"], "Doctor"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="Diagnosis" asp-action="Index"><i class="fa-solid fa-stethoscope"></i></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="TestResult" asp-action="PatientResults"><i class="fa-regular fa-clipboard"></i></a>
+                    </li>
+                    TempData.Keep("Role");
+                }
+                @if (String.Equals(TempData["Role"], "Receptionist"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="Patient" asp-action="Index"><i class="fa-solid fa-user"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="Visitation" asp-action="Index"><i class="fa-solid fa-hospital"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="PatientVaccine" asp-action="Index"><i class="fa-solid fa-syringe"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="TestResult" asp-action="TestsOrdered"><i class="fa-solid fa-list"></i></a>
+                    </li>
+
+                    TempData.Keep("Role");
+                }
+                @if (String.Equals(TempData["Role"], "Nurse"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="PatientVaccine" asp-action="Index"><i class="fa-solid fa-syringe"></i></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="Vital" asp-action="Index"><i class="fa-solid fa-heart-pulse"></i></a>
+                    </li>
+
+                    TempData.Keep("Role");
+                }
+                @if (String.Equals(TempData["Role"], "Laboratorist") || String.Equals(TempData["Role"], "Radiologist"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="TestResult" asp-action="Index"> <i class="fa-solid fa-microscope"></i></a>
+                    </li>
+                    TempData.Keep("Role");
+                }
+                @if (String.Equals(TempData["Role"], "Admin"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="Patient" asp-action="Index"><i class="fa-solid fa-user"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="Message" asp-action="Index"><i class="fa-solid fa-message"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="Medical" asp-action="Index"><i class="fa-solid fa-user-doctor"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="Role" asp-action="Index"><i class="fa-solid fa-briefcase"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" asp-area="" asp-controller="Shift" asp-action="Index"><i class="fa-solid fa-clock"></i></a>
+                    </li>
+
+                    TempData.Keep("Role");
+                }
+
+                <li class="nav-item">
+                    <a class="nav-link text-light" asp-area="" asp-controller="Test" asp-action="Index"><i class="fa-solid fa-vials"></i></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-light" asp-area="" asp-controller="Vaccine" asp-action="Index"><i class="fa-solid fa-virus-slash"></i></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Privacy"><i class="fa-solid fa-lock"></i></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-light" asp-area="" asp-controller="Medical" asp-action="signIn"><i class="fa-solid fa-power-off"></i></a>
+                </li>
+            </ul>
+        </div>
+
         <div class="col p-lg-5 pt-lg-3">
             <main role="main" class="container table-responsive p-2 mb-0 ">
                 @RenderBody()
             </main>
-            <footer class="border-top footer text-muted">
+            <footer class="border-top footer text-muted ">
                 <div class="container">
                     &copy; 2024 - Patient_IMS - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                 </div>
+        @*         <aside class="text-center row">
+                    <a href="https://www.facebook.com" class="h3 col"><i class="fa-brands fa-facebook  text-success"></i></a>
+                    <a href="https://www.twitter.com" class="h3 col "><i class="fa-brands fa-twitter  text-success "></i></a>
+                    <a href="https://www.instagram.com" class="h3 col"><i class="fa-brands fa-instagram  text-success "></i></a>
+                    <a href="https://www.pinterest.com" class="h3 col"><i class="fa-brands fa-pinterest  text-success"></i></a>
+                </aside> *@
             </footer>
         </div>
     </div>

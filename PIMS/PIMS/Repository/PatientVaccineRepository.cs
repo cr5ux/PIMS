@@ -43,7 +43,7 @@ namespace PIMS.Repository
 
 
             var vaccine = from v in context.PatientVaccines
-                          where v.Date == DateOnly.FromDateTime(DateTime.Now)
+                          where v.Date <= DateOnly.FromDateTime(DateTime.Now)
             select new
                           {
                               v.Patient.PatientID,
@@ -78,15 +78,21 @@ namespace PIMS.Repository
         public List<Vaccine> VaccineFromName(string name)
         {
             var VL = new List<Vaccine>();
-            var V = new Vaccine();
-            var p = (from vac in context.Vaccines
-                     where vac.VaccineName == name
-                     select new { vac.VaccineName, vac.VaccineDescription });
+          
+            //var p = (from vac in context.Vaccines
+            //         where vac.VaccineName == name
+            //         select new { vac.VaccineName, vac.VaccineDescription,vac.Count,vac.IsActive });
+            var p = context.Vaccines.Where(x => x.VaccineName.Contains(name));
 
             foreach (var vaccine in p)
             {
+
+                var V = new Vaccine();
+
                 V.VaccineName=vaccine.VaccineName;
                 V.VaccineDescription=vaccine.VaccineDescription;
+                V.Count=vaccine.Count;
+                V.IsActive=vaccine.IsActive;
 
                 VL.Add(V);
             }

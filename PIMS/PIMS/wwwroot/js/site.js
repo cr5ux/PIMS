@@ -1,15 +1,40 @@
 ﻿
 
 // Write your JavaScript code.
+document.getElementById("sidebar2").style.visibility = "hidden";
+document.getElementById("sidebar2").style.width = "0px";
+
 function openNav() {
-    if (document.getElementById("sidebar").style.width == "0px") {
+   
+
+    if (window.innerWidth <= 635 && document.getElementById("sidebar").style.visibility == "hidden") {
+    
         document.getElementById("sidebar").style.visibility = "visible";
-        document.getElementById("sidebar").style.width = "250px";
+        document.getElementById("sidebar").style.width = "100%"
+        document.getElementById("sidebar2").style.visibility = "hidden";
+        document.getElementById("sidebar2").style.width = "0";
     }
-    else if (document.getElementById("sidebar").style.width != "0px") {
-        document.getElementById("sidebar").style.visibility = "Hidden";
+    else if (window.innerWidth <= 635 && document.getElementById("sidebar").style.visibility == "visible") {
+     
+        document.getElementById("sidebar").style.visibility = "hidden";
+        document.getElementById("sidebar").style.width = "0"
+        document.getElementById("sidebar2").style.visibility = "hidden";
+        document.getElementById("sidebar2").style.width = "0";
+    }
+    else if (window.innerWidth > 635 &&document.getElementById("sidebar").style.width == "0px") {
+        document.getElementById("sidebar2").style.visibility = "hidden";
+        document.getElementById("sidebar2").style.width = "0px";
+        document.getElementById("sidebar").style.visibility = "visible";
+        document.getElementById("sidebar").style.width = "200px";
+    }
+    else if (window.innerWidth > 635 && document.getElementById("sidebar").style.width != "0px") {
+
+        document.getElementById("sidebar").style.visibility = "hidden";
+        document.getElementById("sidebar2").style.visibility = "visible";
+        document.getElementById("sidebar2").style.width = "40px";
         document.getElementById("sidebar").style.width = "0px"
     }
+
   
 }
 //@media screen {

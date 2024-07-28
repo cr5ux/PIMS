@@ -33,15 +33,18 @@ namespace PIMS.Repository
         public List<Test> TestFromName(string name)
         {
             var TL = new List<Test>();
-            var T = new Test();
-            var p = (from test in context.Test
-                     where test.TestName == name
-                     select new { test.TestName, test.TestDescription });
+           
 
-            foreach (var vaccine in p)
+            var p =context.Test.Where(x => x.TestName.Contains(name));
+            //var p = context.Test.Where(x => x.TestName == (name));
+
+            foreach (var test in p)
             {
-                T.TestName = vaccine.TestName;
-                T.TestDescription = vaccine.TestDescription;
+                var T = new Test();
+
+                T.TestName = test.TestName;
+                T.TestDescription = test.TestDescription;
+                T.IsActive = test.IsActive;
 
                 TL.Add(T);
             }

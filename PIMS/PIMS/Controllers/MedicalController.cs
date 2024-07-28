@@ -42,7 +42,7 @@ namespace Patient_IMS.Controllers
         {
 
             DataContext context = new DataContext();
-            var Med = context.MedicalProfessionals.Where(x => x.FullName == fullname);
+            var Med = context.MedicalProfessionals.Where(x => x.FullName.Contains(fullname));
 
 
             return View("Index",Med);
@@ -171,7 +171,7 @@ namespace Patient_IMS.Controllers
 
 
                     await userManager.AddToRoleAsync(user, role.Name);
-                    return View(user);
+                    return RedirectToAction("Index");
                 }
                 else
                 {
@@ -182,7 +182,7 @@ namespace Patient_IMS.Controllers
                 }
 
             }
-            ModelState.Clear();
+          
             return View("SignUp");
 
         }
@@ -265,6 +265,8 @@ namespace Patient_IMS.Controllers
 
             return View();
         }
+
+
 
 
         [HttpGet]

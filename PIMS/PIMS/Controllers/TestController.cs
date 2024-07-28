@@ -41,13 +41,14 @@ namespace Patient_IMS.Controllers
 
 
      
-        [HttpGet]
+        [HttpPost]
         public IActionResult search(string name)
         {
             TestRepositorycs patientRepository = new TestRepositorycs();
 
+            var l = patientRepository.TestFromName(name);
 
-            return View("Index", patientRepository.TestFromName(name));
+            return View("Index",l);
 
         }
 

@@ -192,8 +192,18 @@ namespace PIMS.Controllers
         [HttpPost]
         public IActionResult EditSchedule(PatientSchedule PS)
         {
+            var context = new DataContext();
+			Visitation Vis = new Visitation();
+			Vis = context.Visitations.Find(PS.VisitationID);
 
-            return View();
+			Vis.VisitDescription = PS.VisitDescription;
+			Vis.Date = DateOnly.FromDateTime(DateTime.Parse(PS.Date));
+			Vis.Time = TimeOnly.FromDateTime(DateTime.Parse(PS.Date));
+			Vis.MedicalProfessionalsID = PS.MedicalProfessionalsID;
+
+			context.Update(Vis);
+			context.SaveChanges();
+			return View();
         }
 
 
@@ -209,6 +219,25 @@ namespace PIMS.Controllers
         }
 
         [HttpPost]
+        public IActionResult filter(string speciality)
+        {
+            MedicalProfessionalRepository med = new MedicalProfessionalRepository();
+            ViewBag.spec = med.MedProfessionalSpeciality(speciality);
+
+            return View("Schedule");
+
+        }
+        [HttpPost]
+        public IActionResult filterVis(string speciality)
+        {
+            MedicalProfessionalRepository med = new MedicalProfessionalRepository();
+            ViewBag.spec = med.MedProfessionalSpeciality(speciality);
+
+            return View("Register");
+
+        }
+
+            [HttpPost]
         public IActionResult searchVis(string id)
         {
             ShiftRepository shiftRepository = new ShiftRepository();

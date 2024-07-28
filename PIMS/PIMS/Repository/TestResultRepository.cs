@@ -53,7 +53,7 @@ namespace PIMS.Repository
                              on Vis.PatientID equals p.PatientID
                              join T in test
                              on v.DiagnosisID equals T.DiagnosisID
-                             where v.Date == DateOnly.FromDateTime(DateTime.Now)
+                             where v.Date <= DateOnly.FromDateTime(DateTime.Now)
                              select new { ID = p.PatientID, FullName = p.FullName, v.DiagnosisID, T.TestID, T.TestName, T.TestResultID, T.ResultPath };
 
 
@@ -162,7 +162,7 @@ namespace PIMS.Repository
             var ML = (from s in context.TestResults
                       join r in d
                       on s.DiagnosisID equals r.DiagnosisID
-                      where s.ResultPath != null && s.Date >= DateOnly.FromDateTime(DateTime.Now.AddDays(-7)) && s.TestID > 1 && r.MedicalProfessionalsID == MedID
+                      where s.ResultPath != null && s.Date <= DateOnly.FromDateTime(DateTime.Now.AddDays(-7)) && s.TestID > 1 && r.MedicalProfessionalsID == MedID
                       select new { s.Date, s.MedicalProfessionalsID, VisDate = r.Date, MedDiag = r.MedicalProfessionalsID, r.FullName, r.PhoneNumber, r.DiagnosisID }).Distinct();
            
             foreach(var m in ML)

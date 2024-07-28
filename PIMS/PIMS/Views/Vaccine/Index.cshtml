@@ -1,6 +1,4 @@
 ﻿@using Patient_IMS.Models;
-uu;
-
 
 <h1>Vaccine</h1>
 <hr />
@@ -20,6 +18,7 @@ uu;
         <th>Name</th>
         <th>Description</th>
         <th>Is active</th>
+        <th>Count</th>
     </tr>
     @foreach (var vaccine in @Model)
     {
@@ -27,6 +26,7 @@ uu;
             <td>@vaccine.VaccineName</td>
             <td>@vaccine.VaccineDescription</td>
             <td>@vaccine.IsActive</td>
+            <td>@vaccine.Count</td>
             <td>
                 <a class="btn btn-success" asp-controller="Vaccine"
                    asp-action="Deactive" asp-route-id="@vaccine.VaccineID">

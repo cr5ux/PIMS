@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Patient_IMS.Data;
+using Patient_IMS.Models;
 using PIMS.DTO;
 
 namespace PIMS.Repository
@@ -76,8 +77,21 @@ namespace PIMS.Repository
             //WeeklyDiagPatients.Add(context.Visitations.Where(x => (Int32)x.Date.DayOfWeek == 01 && x.Date.Year == DateTime.Now.Year).Count());
 
 
-            MD.WeeklyDiagPatients = WeeklyDiagPatients;
+            //List<MedicalProfessionals> Med = new List<MedicalProfessionals>();
 
+            //int v = (int)DateTime.Now.DayOfWeek;
+
+            //var TodayShift = context.ShiftDetail.Where(x => x.DateOfTheWeek == v).Select(x => x.ShiftID);
+
+            //foreach (var m in TodayShift)
+            //{
+            //    var Meds = (from MP in context.DoctorShift
+            //                where MP.ShiftID == m
+            //                select MP).ToList();
+            //    // Med.Add(Meds);
+            //}
+            MD.WeeklyDiagPatients = WeeklyDiagPatients;
+            //MD.AvailableDoc = Meds;
             return MD;
         }
 

@@ -1,4 +1,6 @@
-﻿namespace PIMS.DTO
+﻿using Patient_IMS.Models;
+
+namespace PIMS.DTO
 {
     public class MedicalDashboard
     {
@@ -18,6 +20,9 @@
         public List<int> MonthlyDiagPatients { get; set; }
 
         public List<int> WeeklyDiagPatients { get; set; }
+
+        public List<MedicalProfessionals> AvailableDoc { get; set; }
+
 
 
 

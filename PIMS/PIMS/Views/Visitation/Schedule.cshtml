@@ -8,37 +8,56 @@
     Layout = "Patient";
     var med = await userManager.GetUsersInRoleAsync("Doctor");
 
+    var s = ViewBag.spec as List<MedicalProfessionals>;
+
  }  
-<h1 class="font-MonotypeCorsiva">schedule an appointment</h1>
+<h1 class="font-monoscope">Schedule an appointment</h1>
 <hr />
-<form asp-action="search" asp-controller="Visitation">
-  
-    <div class="form-group">
-        <label for="VisitDoctor"> Visit Doctor</label>
-        <select class="form-select" id="VisitDoctor" name="id">
-            <option>----Select----</option>
+<div class="row">
+    <div class="col-7">
+        <form asp-action="search" asp-controller="Visitation">
 
-            @{
-                MedicalProfessionalRepository Repository = new MedicalProfessionalRepository();
+            <div class="form-group">
+                <label for="VisitDoctor"> Visit Doctor</label>
+                <select class="form-select col-sm-4" id="VisitDoctor" name="id">
+                    <option>----Select----</option>
 
-                @foreach (var r in med)
-                {
-                    var namme = Repository.NameFromId(@r.Id);
+                    @{
+                        MedicalProfessionalRepository Repository = new MedicalProfessionalRepository();
 
-                    @foreach (var n in namme)
-                    {
-                        <option value=@r.Id>@n.FullName</option>
+                        @foreach (var r in med)
+                        {
+                            var namme = Repository.NameFromId(@r.Id);
+
+                            @foreach (var n in namme)
+                            {
+                                <option value=@r.Id>@n.FullName</option>
+                            }
+                        }
+
                     }
-                }
 
-            }
-
-        </select>
-        <br />
-        <button class="btn bg-bluishGrey text-light" type="submit">Search</button>
+                </select>
+                <button class="btn bg-bluishGrey text-light" type="submit">Search</button>
+            </div>
+        </form>
     </div>
-</form>
+    <div class="col">
+        <form asp-action="Filter" asp-controller="Visitation">
+            <div class="form-group">
+                <lable for="spec">Filter</lable>
+                <input type="text" class="form-control col-sm-3" placeholder="Search by Speciality" name="speciality" id="spec">
+                <button class="btn bg-bluishGrey text-light" type="submit">Search</button>
+            </div>
+        </form>
+    </div>
+
+</div>
+
 <br />
+
+
+
 
 @if (Model != null)
 {
@@ -61,6 +80,21 @@
     
 }
 
+@if (s!=null)
+{
+    
+    <table class="table table-sm  table-hover table-striped mt-2">
+        <tr>
+            <th>FullName</th>
+        </tr>
+        @foreach (var v in s)
+        {
+            <tr>
+                <td>@v.FullName</td>
+            </tr>
+        }
+    </table>
+}
 <br />
 <br />
 <br />

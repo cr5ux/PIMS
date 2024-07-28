@@ -18,7 +18,7 @@ namespace PIMS.Repository
                             on v.VisitationID equals Vis.VisitationID
                             join p in context.Patients 
                             on Vis.PatientID equals p.PatientID
-                            where Vis.Date == DateOnly.FromDateTime(DateTime.Now) && Vis.MedicalProfessionalsID == medid
+                            where Vis.Date <= DateOnly.FromDateTime(DateTime.Now) && Vis.MedicalProfessionalsID == medid
                             select new {  p.PatientID,  p.FullName, DOB = p.DateofBirth,  Vis.VisitationID, v.DiagnosisID,v.Diagnosis.DiagnosisSymptoms };
 
 

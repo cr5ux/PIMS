@@ -72,22 +72,30 @@ namespace PIMS.Repository
 			return PL;
         }
 
-        public List<Patient> patientFromUsername(string username)
+        public List<Patient> patientFromUsername(string FullName)
         {
             var patient = new List<Patient>();
-            var pp = new Patient();
-            var p = (from pat in context.Patients
-                    where pat.Username == username
-                    select new { pat.PatientID, pat.FullName, pat.Email, pat.DateofBirth, pat.PhoneNumber }).FirstOrDefault();
+         
+            //var p = (from pat in context.Patients
+            //        where pat.Username == username
+            //        select new { pat.PatientID, pat.FullName, pat.Email, pat.DateofBirth, pat.PhoneNumber }).FirstOrDefault();
+
+            var p = context.Patients.Where(x => x.FullName.Contains(FullName));
 
             if(p!=null)
-            {
-                pp.FullName = p.FullName;
-                pp.Email = p.Email;
-                pp.PatientID = p.PatientID;
-                pp.PhoneNumber = p.PhoneNumber;
+            { 
+                foreach(var pp in p)
+                {
+                    var pat = new Patient();
 
-                patient.Add(pp);
+                    pat.FullName = pp.FullName;
+                    pat.Email = pp.Email;
+                    pat.PatientID = pp.PatientID;
+                    pat.PhoneNumber = pp.PhoneNumber;
+
+                    patient.Add(pp);
+                }
+            
             }
 
             return patient;
