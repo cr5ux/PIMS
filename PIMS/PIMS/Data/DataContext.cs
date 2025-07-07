@@ -16,7 +16,7 @@ namespace Patient_IMS.Data
         }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Server=SARMA;Database=PIMS;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True");
+            optionsBuilder.UseSqlServer("Server=[Server Name];Database=PIMS;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True");
         }
 
         public DbSet<Diagnosis> Diagnosis { get; set; }
